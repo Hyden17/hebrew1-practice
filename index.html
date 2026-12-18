@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hebrew 1 Practice (Ch 1-18)</title>
+<meta name="claude:search" content="A study app for an introductory Biblical Hebrew grammar, chapters 1 to 18. Practice vocabulary with flashcards, Quizlet-style rounds that bring misses back, a double-choice drill (word, sound and meaning) and quizzes, by multiple choice or typed answers, from an on-screen Hebrew keyboard or your own keyboard (phonetic or Israeli layout), with keyboard shortcuts in every practice mode. Read short lessons per chapter, browse paradigm charts and a vocabulary list, and hear each word read aloud from its English respelling.">
+<style>@font-face{font-family:"Noto Serif Hebrew";src:url(fonts/NotoSerifHebrew-Regular.ttf) format("truetype");font-weight:400 600;font-display:swap}@font-face{font-family:"Noto Serif Hebrew";src:url(fonts/NotoSerifHebrew-Bold.ttf) format("truetype");font-weight:700;font-display:swap}</style>
+<style>
+/* VOICE: calm, precise study tool; a workbook, not a poster.
+   IDEA: a scribe's lesson tablet - tekhelet-blue binding, white pages, the Hebrew set large.
+   COLOUR and TYPE: tekhelet blue #1b4f8a band, white page, pomegranate #c2334b accent; Frank Ruhl Libre for Hebrew, Source Sans 3 for English.
+   LAYOUT: sticky blue band with the section tabs; chapter range under it; one working card per practice screen. */
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#f4f6f7,#12181e);--ink:light-dark(#1a2128,#e6ecf0);--mute:light-dark(#56636f,#9fb0bd);--line:light-dark(#d3dbe1,#2c3945);--card:light-dark(#e8edf0,#1b242d);--blue:light-dark(#0f7b7b,#4fc4c4);--onblue:light-dark(#fff,#12181e);--band:light-dark(#2f3e4c,#1c2731);--red:light-dark(#b42318,#f2837a);--ok:light-dark(#1f8a3b,#6fdc8c);--warn:light-dark(#8a5a00,#f2c46d);--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:36px}}
+@supports not (color:light-dark(#000,#fff)){:root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:36px;--bg:#f4f6f7;--ink:#1a2128;--mute:#56636f;--line:#d3dbe1;--card:#e8edf0;--blue:#0f7b7b;--onblue:#fff;--band:#2f3e4c;--red:#b42318;--ok:#1f8a3b;--warn:#8a5a00;}@media(prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-ptheme=light]){--bg:#12181e;--ink:#e6ecf0;--mute:#9fb0bd;--line:#2c3945;--card:#1b242d;--blue:#4fc4c4;--onblue:#12181e;--band:#1c2731;--red:#f2837a;--ok:#6fdc8c;--warn:#f2c46d;}}:root[data-theme=dark]:not([data-ptheme=light]),:root[data-ptheme=dark]{--bg:#12181e;--ink:#e6ecf0;--mute:#9fb0bd;--line:#2c3945;--card:#1b242d;--blue:#4fc4c4;--onblue:#12181e;--band:#1c2731;--red:#f2837a;--ok:#6fdc8c;--warn:#f2c46d;}:root[data-ptheme=light]{--bg:#f4f6f7;--ink:#1a2128;--mute:#56636f;--line:#d3dbe1;--card:#e8edf0;--blue:#0f7b7b;--onblue:#fff;--band:#2f3e4c;--red:#b42318;--ok:#1f8a3b;--warn:#8a5a00;}}
+
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-ptheme=light]{color-scheme:light!important}:root[data-ptheme=dark]{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.he{font-family:"Frank Ruhl Libre","Noto Serif Hebrew","SBL Hebrew","Ezra SIL","Times New Roman",serif;direction:rtl;unicode-bidi:isolate;font-size:1.25em;line-height:1.3}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-999px;top:0;background:var(--bg);color:var(--ink);padding:var(--s2) var(--s3);z-index:20}.skip:focus{left:var(--s2)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hide,[hidden]{display:none!important}
+.nopr .say{display:none}
+
+/* ---------- header and tabs ---------- */
+header.top{position:sticky;top:0;z-index:10;background:var(--band);color:#fff;padding:0 max(4vw,16px)}
+.bar1{display:flex;align-items:center;gap:var(--s3);padding-top:var(--s3);max-width:1100px;margin:0 auto}
+.bar1 h1{margin:0;font-size:22px;line-height:1.05;font-weight:700;flex:none}
+.crumb{color:#cfdae3;font-size:14px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:10px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;flex:none}
+.iconbtn svg{width:22px;height:22px}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:1100px;margin:var(--s2) auto 0}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;background:transparent;color:#dde6ec;border:0;border-radius:10px 10px 0 0;padding:10px 16px;font:600 16px "Source Sans 3",sans-serif;min-height:44px;cursor:pointer;white-space:nowrap}
+nav.tabs button:hover{color:#fff}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav.tabs button:focus-visible{outline-color:#fff;outline-offset:-3px}
+main{max-width:1100px;margin:0 auto;padding:var(--s4) max(4vw,16px) var(--s5)}
+@media(max-height:700px){header.top{position:static}.toc{top:16px!important}}
+.foot{max-width:1100px;margin:0 auto;padding:var(--s4) max(4vw,16px) 80px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}.foot p{margin:0 0 var(--s1);max-width:75ch}
+
+/* ---------- range, chips, sub-tabs ---------- */
+.range{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-bottom:var(--s3)}
+.range:empty{display:none}
+.range{display:block}
+.ctl{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.ctl summary{display:flex;align-items:center;gap:var(--s2);min-height:44px;padding:4px 6px 4px 14px;cursor:pointer;list-style:none}
+.ctl summary::-webkit-details-marker{display:none}
+.ctl .sum{flex:1;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctl .chg{flex:none;color:var(--blue);font-weight:600;font-size:15px;padding:8px 10px;border-radius:8px}
+.ctl .chg::after{content:" ▾"}.ctl[open] .chg::after{content:" ▴"}
+.ctl summary:hover .chg{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.ctlbody{display:grid;gap:var(--s2);padding:var(--s2) 14px var(--s3);border-top:1px solid var(--line)}
+.ctlbody .chips{margin:0}
+.rangesel{display:flex;align-items:center;gap:var(--s2);flex:none}
+.lab{font-size:13px;color:var(--mute);font-weight:600;margin:0}
+select{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 var(--s3);border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.chips{display:flex;gap:var(--s2);flex-wrap:wrap;margin:0 0 var(--s3)}
+.presets{margin:0}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.chip .cr{color:var(--mute);font-weight:400}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--onblue)}.chip[aria-pressed=true] .cr{color:inherit}
+.subtabs{display:flex;gap:var(--s1);border-bottom:2px solid var(--line);margin-bottom:var(--s3);overflow-x:auto;scrollbar-width:none}
+.subtabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 14px;min-height:44px;font:600 16px "Source Sans 3",sans-serif;color:var(--mute);cursor:pointer;white-space:nowrap}
+.subtabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.quick{display:flex;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s3)}
+
+/* ---------- cards and controls ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,36px);text-align:center}
+.card.tap{cursor:pointer}
+.empty{padding:var(--s6) var(--s4)}
+.state{color:var(--mute);padding:var(--s6) 0;text-align:center}
+.big{font-size:clamp(52px,11vw,96px);line-height:1.25}
+.q{font-size:clamp(40px,8vw,64px);line-height:1.3}
+.mid{font-size:26px}.big2{font-size:28px;white-space:nowrap}
+.qen{font-size:clamp(22px,4vw,32px);font-weight:600;margin:var(--s2) 0;line-height:1.25}
+.wordrow{display:flex;align-items:center;justify-content:center;gap:var(--s3);flex-wrap:wrap}
+.meta{color:var(--mute);font-size:15px;margin:var(--s1) 0}
+.lead{color:var(--mute);margin-top:0}
+.reveal{margin-top:var(--s3);font-size:20px}.reveal b{font-size:24px}
+.say{color:var(--red);font-weight:700;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate}
+.small{font-size:14px;color:var(--mute)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:var(--s4)}.row.left{justify-content:flex-start}
+.btn{border:0;border-radius:12px;padding:10px 20px;min-height:44px;font:600 16px "Source Sans 3",sans-serif;cursor:pointer;background:var(--blue);color:var(--onblue)}
+.btn.alt{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn.red{background:var(--red);color:var(--onblue)}.btn.ok{background:var(--ok);color:var(--onblue)}
+.btn.small{min-height:44px;padding:6px 12px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.linkbtn{background:none;border:0;color:var(--blue);font:600 15px "Source Sans 3",sans-serif;cursor:pointer;padding:6px 0;min-height:44px;text-align:start}
+.score{display:flex;justify-content:space-between;gap:var(--s2);color:var(--mute);font-size:15px;margin-bottom:var(--s2)}
+.pbar{display:flex;height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:var(--s4)}
+.pbar i{display:block;height:100%;background:var(--blue)}.pbar.seg .m{background:var(--ok)}.pbar.seg .f{background:var(--blue)}
+.pbar.thin{height:4px;margin:6px 0 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:var(--s4)}
+.opt{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px;min-height:60px;font:500 18px "Source Sans 3",sans-serif;cursor:pointer;text-align:center}
+.opt:hover{border-color:var(--blue)}
+.opt .he{font-size:30px}
+.opt[aria-checked=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg));box-shadow:inset 0 0 0 1px var(--blue)}
+.opt.right,.opt.right:hover{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong,.opt.wrong:hover{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
+.opt.right::after,.opt.wrong::after{display:block;font:700 13px "Source Sans 3",sans-serif;margin-top:4px}
+.opt.right::after{content:"✓ Correct";color:var(--ok)}.opt.wrong::after{content:"✗ Your pick";color:var(--red)}
+.opt:disabled,.opt[aria-disabled=true]{cursor:default}
+.why{margin-top:var(--s4);text-align:start;background:var(--bg);border-inline-start:4px solid var(--blue);border-radius:8px;padding:12px 16px}
+.why>div{margin-top:var(--s1)}
+/* ---------- feedback: unmistakable right / wrong ---------- */
+.opt.right,.opt.right:hover{border:4px solid var(--ok);background:color-mix(in srgb,var(--ok) 30%,var(--bg));color:var(--ink)}
+.opt.wrong,.opt.wrong:hover{border:4px solid var(--red);background:color-mix(in srgb,var(--red) 26%,var(--bg));color:var(--ink)}
+.opt.right::after,.opt.wrong::after{font-size:17px}
+.why,.verdict{font-size:20px;line-height:1.5}
+.why .he,.verdict .he{font-size:1.6em}
+.why .say,.verdict .say{font-size:1.05em}
+.why>div,.verdict>div{font-size:17px}.why .small,.verdict .small{font-size:15px}
+.why.good,.verdict.right{background:color-mix(in srgb,var(--ok) 18%,var(--bg));border:3px solid var(--ok);border-inline-start-width:10px}
+.why.bad,.verdict.wrong{background:color-mix(in srgb,var(--red) 15%,var(--bg));border:3px solid var(--red);border-inline-start-width:10px}
+.why.half,.verdict.close{background:color-mix(in srgb,var(--warn) 15%,var(--bg));border:3px solid var(--warn);border-inline-start-width:10px}
+.why.good>b:first-child,.verdict.right>b:first-child{color:var(--ok);font-size:1.15em}
+.why.bad>b:first-child,.verdict.wrong>b:first-child{color:var(--red);font-size:1.15em}
+.card:has(.why.good,.verdict.right){box-shadow:0 0 0 4px var(--ok)}
+.card:has(.why.bad,.verdict.wrong){box-shadow:0 0 0 4px var(--red)}
+.pbar{height:12px;border-radius:6px}.pbar i{transition:width .3s}
+@media(prefers-reduced-motion:reduce){.pbar i{transition:none}}
+.incl{align-items:center}.incl .small{margin-inline-end:4px}
+
+.qr summary{cursor:pointer}.qrl{margin:6px 0;padding-inline-start:20px}.qrl li{margin:4px 0}.qr .he{font-size:1.15em}
+
+/* speaker buttons: icon drawn by CSS so build-time lesson HTML stays small */
+.spk{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--blue);cursor:pointer;vertical-align:middle;display:inline-grid;place-items:center;padding:0;margin-inline:4px}
+.spk::before,.spkicon{content:"";display:inline-block;width:22px;height:22px;background:currentColor;-webkit-mask:var(--spkimg) center/contain no-repeat;mask:var(--spkimg) center/contain no-repeat}
+:root{--spkimg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.spk:hover{border-color:var(--blue)}.spk.on{background:var(--blue);color:var(--onblue)}
+.spk.lg{width:52px;height:52px}.spk.xl{width:88px;height:88px}.spk.xl::before{width:40px;height:40px}
+.tok .spk{width:44px;height:44px;margin:-10px -4px;border:0;background:radial-gradient(circle,var(--bg) 16px,var(--line) 16.5px 17.5px,transparent 18px)}.tok .spk::before{width:18px;height:18px}
+.tok .spk:hover{background:radial-gradient(circle,var(--bg) 16px,var(--blue) 16.5px 17.5px,transparent 18px)}.tok .spk.on{background:radial-gradient(circle,var(--blue) 17.5px,transparent 18px)}
+.tok .say{font-size:.9em}.gl{color:var(--mute)}
+
+/* ---------- double choice ---------- */
+.groups{display:grid;gap:var(--s4);margin-top:var(--s3)}
+.grp{text-align:start}
+@media(min-width:900px){.groups{grid-template-columns:1fr 1fr}}
+.glab{font-weight:700;margin:var(--s2) 0 0}
+.grp .opts{margin-top:var(--s2)}
+.sndopt{display:inline-flex;align-items:center;gap:var(--s2)}.sndopt .spkicon{color:var(--blue)}
+.opts.snd .say{display:block;font-size:15px}
+.nopr .opts.snd .say{display:none}
+
+/* ---------- typed answers + keyboard ---------- */
+.tbox{text-align:start;margin-top:var(--s4)}
+.tbox label{display:block;font-weight:700;margin-bottom:var(--s1)}
+.tin{width:100%;font:500 18px "Source Sans 3",sans-serif;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.tin.he{font-family:"Frank Ruhl Libre","Noto Serif Hebrew",serif;font-size:30px;line-height:1.3}
+.tin:focus{border-color:var(--blue)}
+.kbd{margin-top:var(--s2);display:grid;gap:6px;user-select:none}
+.krow{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.krow.ctl{grid-template-columns:2fr 1fr 1fr}
+.key{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:500 24px "Frank Ruhl Libre","Noto Serif Hebrew",serif;cursor:pointer;touch-action:manipulation;padding:0}
+.krow.pts .key{font-size:26px;color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--bg))}
+.krow.ctl .key{font:600 16px "Source Sans 3",sans-serif}
+.key:active{background:var(--blue);color:var(--onblue)}
+.key{position:relative}.key .kh{position:absolute;top:2px;left:5px;font:600 11px "Source Sans 3",sans-serif;color:var(--mute);direction:ltr;pointer-events:none}
+.key.hit{background:var(--blue);color:var(--onblue)}.key.hit .kh,.key:active .kh{color:inherit}
+.kbhelp{margin:2px 0 0;font-size:13px;color:var(--mute);direction:ltr;text-align:start}
+.shortcuts{text-align:center;margin:var(--s2) 0 0}
+kbd{font:600 12px "Source Sans 3",sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg);color:var(--ink)}
+.verdict{margin-top:var(--s3);text-align:start;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.verdict.right{border-color:var(--ok)}.verdict.wrong{border-color:var(--red)}.verdict.close{border-color:var(--warn)}
+.verdict .btn{margin-inline-start:var(--s2)}
+
+/* ---------- learn ---------- */
+.lessons{list-style:none;padding:0;margin:0;display:grid;gap:var(--s2)}
+.lrow{display:flex;align-items:flex-start;gap:var(--s3);width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--s3) var(--s4);min-height:64px;color:var(--ink);font:inherit;cursor:pointer}
+.lrow:hover{border-color:var(--blue)}
+.lrow.soon{background:var(--bg)}.lrow.soon b{color:var(--mute)}
+.lnum{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);color:var(--onblue);display:grid;place-items:center;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.lrow.soon .lnum{background:var(--line);color:var(--mute)}
+.lbody{flex:1;display:grid}.lstat{flex:none}
+.badge{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 9px;border:1px solid var(--line);color:var(--mute);vertical-align:middle}
+.badge.ok{border-color:var(--ok);color:var(--ok)}.badge.warn{border-color:var(--warn);color:var(--warn)}
+.lesson{display:grid;gap:var(--s5)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--s3) var(--s4)}
+.toc ol{margin:var(--s1) 0;padding-inline-start:1.3em}
+.lesson article h2{margin-top:0;font-size:28px;line-height:1.15}
+.minute{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--s3) var(--s4) var(--s1);margin:var(--s4) 0}
+.minute h3{margin:0}.minute li{margin:var(--s1) 0}
+.step{border-top:1px solid var(--line);padding:var(--s4) 0}
+.step h3{display:flex;align-items:center;gap:var(--s2);font-size:21px;margin:0 0 var(--s2)}
+.stepn{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-size:15px}
+.rule{max-width:70ch}.lnote{max-width:70ch;color:var(--mute)}
+.trap{border-inline-start:4px solid var(--red);background:color-mix(in srgb,var(--red) 7%,var(--bg));border-radius:8px;padding:10px 14px;margin:var(--s3) 0;max-width:70ch}
+.trap>b{color:var(--red);margin-inline-end:var(--s1)}
+.examples{list-style:none;padding:0;margin:var(--s3) 0;display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.examples li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:var(--s2) var(--s3);display:grid;gap:2px}
+.exhe .he{font-size:28px}.exgl{font-size:15px}
+.ltable{margin:var(--s3) 0}.ltable figcaption{font-size:15px;margin-bottom:var(--s1)}
+.checks{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:var(--s3) var(--s4);margin-top:var(--s3)}
+.chk{padding:var(--s2) 0}.chk+.chk{border-top:1px solid var(--line)}
+.chkq{font-weight:600;margin:var(--s1) 0}
+.chk .opts{margin-top:var(--s2)}.chk .opt{font-size:16px;min-height:52px;text-align:start}
+.lwhy{margin:var(--s2) 0 0}
+.bookp{margin:0 0 var(--s2)}
+@media(min-width:900px){.lesson{grid-template-columns:240px minmax(0,1fr)}.toc{position:sticky;top:120px;align-self:start;max-height:calc(100vh - 140px);overflow:auto}}
+
+/* ---------- charts, vocab, key, settings ---------- */
+h2{font-size:24px;margin:var(--s5) 0 var(--s1);line-height:1.2}h3{font-size:19px;margin:var(--s4) 0 var(--s1)}
+.chsec+.chsec{margin-top:var(--s6)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:var(--s2) 0 var(--s5)}
+th,td{text-align:start;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.cellhe{display:inline-flex;align-items:center;gap:2px}
+.cellmix{display:inline}.cellmix .he{font-size:1.4em}
+.vtools{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-bottom:var(--s3)}
+.vtools label{display:flex;align-items:center;gap:var(--s2);font-weight:600}
+.vtools input{font:16px "Source Sans 3",sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(60vw,280px)}
+td .say{font-size:14px;display:block}
+.prefs{border-top:1px solid var(--line);padding:var(--s2) 0 var(--s4)}
+.tog{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s2) 0;cursor:pointer;min-height:44px}
+.tog input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--blue);flex:none}
+.tog span{display:grid}
+.field{display:block;font-weight:700;margin:var(--s3) 0 var(--s1)}
+#voicesel{width:100%;max-width:480px}
+.stats{padding-inline-start:1.2em}.stats b{font-size:20px}
+.keyt{max-width:480px}
+.ask{margin-top:var(--s3);text-align:start}
+.ask .out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+.ask form{display:flex;gap:8px;margin-top:8px}
+.ask input{flex:1;font:16px "Source Sans 3",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.note{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;max-width:min(92vw,520px);opacity:0;pointer-events:none;z-index:30}
+.note.show{opacity:1}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* ---------- phone ---------- */
+@media(max-width:600px){
+  .bar1 h1{font-size:19px}.crumb{font-size:13px}
+  nav.tabs{margin-inline:-16px;padding-inline:12px}
+  nav.tabs button{padding:10px 12px}
+  .range{gap:var(--s2)}.presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;width:calc(100% + 32px)}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+  .card{padding:18px 14px;border-radius:14px}
+  .opts{grid-template-columns:minmax(0,1fr)}.opt{min-height:52px;font-size:17px}.opt .he{font-size:28px}
+  .grp .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .row .btn{flex:1 1 auto}
+  .row.act{position:sticky;bottom:0;background:var(--card);margin:12px -14px -18px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);border-radius:0 0 14px 14px;z-index:2}
+  .score{font-size:13px}
+  table{font-size:14px}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;white-space:normal}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font:600 13px "Source Sans 3",sans-serif;color:var(--mute)}
+  .stack td:empty{display:none}
+  .verdict .btn{display:block;margin:var(--s2) 0 0;width:100%}
+  .vocab tr{grid-template-columns:auto minmax(0,1fr);column-gap:var(--s3);padding-block:6px}
+  .vocab td{padding:0}.vocab td::before{display:none}
+  .vocab td:nth-child(1){grid-row:span 2}.vocab td:nth-child(3){font-weight:600;order:1}.vocab td:nth-child(2){order:2}.vocab td:nth-child(5){order:3}
+  .vocab td:nth-child(4){display:none}.vocab td:nth-child(5){grid-column:2;font-size:13px}
+  .vocab td .say{display:inline}.vocab td .small{display:inline;margin-inline-start:6px}
+  .vtools input{width:100%}.vtools label:first-child{flex:1 1 100%}
+}
+@media(hover:none) and (pointer:coarse){.keyhint,.kh{display:none}}
+@media(prefers-reduced-motion:no-preference){.note{transition:opacity .2s}.opt,.chip,.btn{transition:background-color .12s,border-color .12s}}
+
+/* ---------- print: charts, vocab list, lesson summary ---------- */
+@media print{
+  :root{color-scheme:light}
+  header.top,.range,#sub,.vtools,.spk,.btn,.linkbtn,.chips,.toc,.checks,.note,.skip,.row{display:none!important}
+  body{font-size:12pt;background:#fff;color:#000}
+  main{max-width:none;padding:0}
+  .card,.minute,.examples li{background:#fff;border-color:#999}
+  table{font-size:11pt}th,td{border-color:#bbb;padding:4px 6px}
+  .stack thead{display:table-header-group}.stack tr{display:table-row}.stack td{display:table-cell;padding:4px 6px}.stack td::before{display:none}
+  tr,.examples li{break-inside:avoid}h2,h3{break-after:avoid}
+  .say{color:#000}
+}
+</style>
+<script>window.PRIVATE=false</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="top">
+  <div class="bar1">
+    <h1>Hebrew 1</h1>
+    <span id="crumb" class="crumb"></span>
+    <button id="themebtn" class="iconbtn" type="button" aria-label="Switch light or dark theme" title="Light or dark"></button>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" type="button" id="tab-practice" aria-controls="view" data-tab="practice">Practice</button>
+    <button role="tab" type="button" id="tab-learn" aria-controls="view" data-tab="learn">Learn</button>
+    <button role="tab" type="button" id="tab-charts" aria-controls="view" data-tab="charts">Charts</button>
+    <button role="tab" type="button" id="tab-vocab" aria-controls="view" data-tab="vocab">Vocab list</button>
+    
+    <button role="tab" type="button" id="tab-prefs" aria-controls="view" data-tab="prefs">Settings</button>
+  </nav>
+</header>
+<main>
+  <div id="range" class="range"></div>
+  <div id="sub"></div>
+  <section id="view" tabindex="-1" role="tabpanel"><p class="state">Loading the word lists and charts...</p></section>
+</main>
+<div id="live" class="sr" aria-live="polite"></div>
+<footer class="foot"><p>Study aid for Biblical Hebrew (unofficial). Not affiliated with any publisher.</p>
+<p class="small">About: vocabulary, charts and lessons for a first-year grammar course, chapters 1-18. Words are read aloud by your browser's English voice from an English respelling, so treat the sound as a guide. Progress stays in this browser.</p></footer>
+<div id="note" class="note" role="status" aria-live="polite"></div>
+<script>
+{
+/* ---- core.js ---- */
+/* core.js: helpers, stored settings, chapter range, speech, shared widgets. */
+const PRIVATE = !!window.PRIVATE;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const HE = /[֐-׿]/;
+const isHe = s => HE.test(s || '') && !/[a-z]{3}/i.test(String(s).replace(/[֐-׿]/g, ''));
+const heSpan = s => esc(s).replace(/([֐-׿][֐-׿־\s]*[֐-׿]|[֐-׿])/g, '<span class="he" lang="he" dir="rtl">$1</span>');
+const heBlock = (s, cls) => `<span class="he ${cls || ''}" lang="he" dir="rtl">${esc(s)}</span>`;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// v1 key names (heb13-*) are kept so existing progress still loads
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('heb13-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('heb13-' + k, JSON.stringify(v)); } catch (e) { } }
+};
+const EXT = {};          // filled by private.js in the private build only
+let D = null;            // data.json (+ private.json merged in)
+const P = {
+  theme: store.get('theme', 'auto'), voice: store.get('voice', ''), slow: store.get('slow', false),
+  showPr: store.get('showpr', true), typing: store.get('typing', false), cons: store.get('cons', true), kbl: store.get('kbl', 'phon')
+};
+function setPref(k, v) { P[k] = v; store.set({showPr: 'showpr'}[k] || k, v); applyPrefs(); }
+/* the host (claude.ai) owns data-theme; the page's own choice is data-ptheme and wins over it */
+const isDark = () => { const h = document.documentElement.dataset.theme; return P.theme === 'dark' || (P.theme === 'auto' && (h ? h === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)); };
+function applyPrefs() {
+  const r = document.documentElement;
+  if (P.theme === 'auto') r.removeAttribute('data-ptheme'); else r.dataset.ptheme = P.theme;
+  r.classList.toggle('nopr', !P.showPr);
+  const dark = isDark();
+  const b = $('#themebtn');
+  if (b) { b.innerHTML = dark ? ICON.sun : ICON.moon; b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme'); }
+}
+const ICON = {
+  spk: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+};
+
+/* ---------- chapter range (shared by Practice, Charts, Vocab list, Answer key) ---------- */
+let R = store.get('range', [1, 18]);
+if (!Array.isArray(R) || R.length !== 2) R = [1, 18];
+const inR = ch => ch >= R[0] && ch <= R[1];
+const rangeLabel = () => R[0] === R[1] ? 'Ch ' + R[0] : 'Ch ' + R[0] + '-' + R[1];
+const words = () => D.vocab.filter(w => inR(w.ch));
+function setRange(a, b) { R = [Math.min(a, b), Math.max(a, b)]; store.set('range', R); OPEN = false; }
+/* One compact line above each ranged view: "Ch 4-6 (Exam 2) · Mixed pairings · Typing off  [Change]".
+   The details hold the range, exam presets, the view's own mode chips (MODE.html) and the typing switches.
+   Open by default only until a range has been chosen once. */
+let MODE = {};
+let OPEN = store.get('range', null) == null;
+function controlBar() {
+  const n = D.chapters.map(c => c.n), opt = v => n.map(x => `<option value="${x}" ${x === v ? 'selected' : ''}>${x}</option>`).join('');
+  const pre = (a, b, t, title) => `<button type="button" class="chip" data-range="${a}-${b}" aria-pressed="${R[0] === a && R[1] === b}" ${title ? `title="${esc(title)}"` : ''}>${t}</button>`;
+  const dates = (D.priv && D.priv.examDates) || {}, ex = D.exams.find(x => x.from === R[0] && x.to === R[1]);
+  const sum = [rangeLabel() + (ex ? ' (' + ex.name + ')' : ''), MODE.sum, MODE.typing ? 'Typing ' + (P.typing ? 'on' : 'off') : ''].filter(Boolean).join(' · ');
+  return `<details class="ctl" ${OPEN ? 'open' : ''}><summary><span class="sum">${esc(sum)}</span><span class="chg">Change</span></summary><div class="ctlbody">
+    <div class="rangesel"><span class="lab">Chapters</span>
+    <label class="sr" for="rfrom">From chapter</label><select id="rfrom">${opt(R[0])}</select>
+    <span aria-hidden="true">to</span>
+    <label class="sr" for="rto">To chapter</label><select id="rto">${opt(R[1])}</select></div>
+    <div class="chips presets" role="group" aria-label="Exam presets">${pre(n[0], n[n.length - 1], 'All chapters')}${D.exams.map(x => pre(x.from, x.to, `${esc(x.name)} <span class="cr">(chs ${x.from}-${x.to})</span>`, dates[x.id] ? x.name + ', ' + dates[x.id] : '')).join('')}</div>
+    ${MODE.html || ''}
+    ${MODE.typing ? `<div class="chips">${chip('data-act="typing"', 'Type answers', P.typing)}${P.typing ? chip('data-act="cons"', 'Consonants only', P.cons, 'title="Hebrew answers: compare letters only"') : ''}</div>` : ''}
+  </div></details>`;
+}
+document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details.ctl')) OPEN = e.target.open; }, true);
+
+/* ---------- speech: the English respelling read by an English voice ---------- */
+const SP = { ok: 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window, voices: [], log: [] };
+window.__speechLog = SP.log;   // start/end/error events, for checking the audio path from the console
+function loadVoices() { if (SP.ok) SP.voices = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); }
+function pickVoice() {
+  const V = SP.voices;
+  return V.find(v => v.voiceURI === P.voice) || V.find(v => /en[-_]US/i.test(v.lang) && v.localService) || V.find(v => /en[-_]US/i.test(v.lang)) || V[0] || null;
+}
+function speak(text, el) {
+  if (!text) return;
+  if (!SP.ok) { note('Speech is not available in this browser, so words cannot be played here.'); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text), v = pickVoice();
+  if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+  u.rate = P.slow ? 0.6 : 0.9;
+  u.onstart = () => { SP.log.push(['start', text]); el && el.classList.add('on'); };
+  u.onend = () => { SP.log.push(['end', text]); el && el.classList.remove('on'); };
+  u.onerror = e => {
+    SP.log.push(['error', e.error, text]); el && el.classList.remove('on');
+    if (e.error !== 'interrupted' && e.error !== 'canceled') note('Could not play the sound (' + e.error + ').');
+  };
+  speechSynthesis.speak(u);
+}
+const spk = (tts, label, cls) => tts ? `<button type="button" class="spk ${cls || ''}" data-tts="${esc(tts)}" aria-label="Play ${esc(label || 'pronunciation')}" title="Play"></button>` : '';
+const sayText = pr => String(pr || '').replace(/\s*\([^)]*\)/g, '').trim();
+const sayHtml = pr => sayText(pr) ? `<span class="say">${esc(sayText(pr))}</span>` : '';
+let noteT = 0;
+function note(msg) { const n = $('#note'); n.textContent = msg; n.classList.add('show'); clearTimeout(noteT); noteT = setTimeout(() => n.classList.remove('show'), 5000); }
+
+/* ---------- shared bits ---------- */
+const glossOf = w => w.gloss + (w.gender && w.pos === 'noun' ? ' (' + w.gender + ')' : '');
+const empty = (msg, extra) => `<div class="card empty"><p class="qen">${msg}</p>${extra || ''}</div>`;
+const chip = (data, text, on, extra) => `<button type="button" class="chip" ${data} aria-pressed="${!!on}" ${extra || ''}>${text}</button>`;
+function chartTable(t) {
+  const cell = (v, say, tts) => !HE.test(v || '') ? esc(v || '') : isHe(v) ? `<div class="cellhe">${heBlock(v, 'big2')}${spk(tts, v)}</div>${sayHtml(say)}`
+    : `<div class="cellmix">${heSpan(v)}${spk(tts, v.match(/[\u0590-\u05ff][\u0590-\u05ff\s]*/g).join(' ').trim())}</div>${sayHtml(say)}`;
+  return `<div class="scroll"><table class="chart stack"><thead><tr>${t.columns.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r, i) => `<tr>${r.map((v, j) => `<td>${cell(v, t.say[i] && t.say[i][j], t.tts[i] && t.tts[i][j])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const tableById = id => { for (const ts of Object.values(D.tables)) for (const t of ts) if (t.id === id) return t; return null; };
+
+/* ---- match.js ---- */
+/* match.js: typed-answer matchers and the typing widgets (input + on-screen Hebrew keyboard). */
+function lev(a, b) {
+  if (a === b) return 0;
+  let prev = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+const close1 = (i, alts) => i.length >= 5 && alts.some(a => lev(a, i) <= 1);
+
+/* Meaning: case, punctuation, a leading to/a/an/the, stem labels (Qal: D: H:) ignored; text in parentheses optional;
+   comma, semicolon or '=' separated alternatives each accepted; one typo in 5+ letters = 'close'. */
+const engNorm = s => String(s).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(to|a|an|the) /, '');
+function engAlts(gloss) {
+  const base = String(gloss).replace(/\b(Qal|Piel|Hiphil|Niphal|D|H|N)\s*:/g, ' ').replace(/[“”"']/g, '');
+  const out = new Set();
+  for (const alt of [base, ...base.split(/[,;=]/)]) {
+    out.add(engNorm(alt.replace(/[()]/g, ' ')));
+    out.add(engNorm(alt.replace(/\([^)]*\)/g, ' ')));
+  }
+  out.delete('');
+  return [...out];
+}
+function matchEng(input, gloss) {
+  const i = engNorm(input), alts = engAlts(gloss);
+  if (!i) return 'wrong';
+  return alts.includes(i) ? 'right' : close1(i, alts) ? 'close' : 'wrong';
+}
+
+/* Sound: compare respellings with case, hyphens, spaces and stress capitals ignored; ch = kh, ah = a, oh = o. */
+const sndNorm = s => String(s).toLowerCase().replace(/\([^)]*\)/g, '').replace(/[^a-z]/g, '').replace(/ch/g, 'kh').replace(/ah/g, 'a').replace(/oh/g, 'o');
+function matchSound(input, pr) {
+  const base = String(pr).replace(/\([^)]*\)/g, ' ');
+  const alts = [base, ...base.split(/\/|\s{2,}/)].map(sndNorm).filter(Boolean), i = sndNorm(input);
+  if (!i) return 'wrong';
+  return alts.includes(i) ? 'right' : close1(i, alts) ? 'close' : 'wrong';
+}
+
+/* Word: Hebrew compared after removing accents, spaces and maqqef; final forms = normal forms;
+   consonants-only mode strips every point first. */
+const FIN = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'};
+function heNorm(s, cons) {
+  s = String(s).normalize('NFD').replace(/[֑-ֽֿ֯׀׃-׆]/g, '').replace(/[\s־◌-]/g, '')
+    .replace(/[ךםןףץ]/g, c => FIN[c]).replace(/ׇ/g, 'ָ').replace(/ֺ/g, 'ֹ');
+  return cons ? s.replace(/[^א-ת]/g, '') : s;
+}
+function matchHe(input, he, cons) {
+  // an answer that is only points (an ending vowel) is compared with its points even in consonants-only mode
+  const pts = !heNorm(he, true), i = heNorm(input, cons && !pts), alts = [he, ...String(he).split(/[\/(),]/)].map(x => heNorm(x, cons && !pts)).filter(Boolean);
+  if (!i) return 'wrong';
+  return alts.includes(i) ? 'right' : (!cons && close1(i, alts)) ? 'close' : 'wrong';
+}
+/* facet W/S/M of a vocab entry, or a free answer list (lesson fill checks) */
+function judge(facet, input, target) {
+  if (facet === 'W') return matchHe(input, target, P.cons);
+  if (facet === 'S') return matchSound(input, target);
+  return matchEng(input, target);
+}
+function judgeAny(input, answers) {
+  let best = 'wrong';
+  for (const a of answers) {
+    // English answers may also be respellings ("ah", "kah-TAHL"): the better of the two matchers counts
+    const v = HE.test(a) ? matchHe(input, a, P.cons) : [matchEng(input, a), matchSound(input, a)].sort((x, y) => 'rcw'.indexOf(x[0]) - 'rcw'.indexOf(y[0]))[0];
+    if (v === 'right') return v;
+    if (v === 'close') best = v;
+  }
+  return best;
+}
+
+/* ---------- widgets ---------- */
+const KB_LET = 'א ב ג ד ה ו ז ח ט י כ ך ל מ ם נ ן ס ע פ ף צ ץ ק ר שׁ שׂ ת'.split(' ');
+const KB_PTS = ['ְ', 'ֲ', 'ֱ', 'ֳ', 'ִ', 'ֵ', 'ֶ', 'ַ', 'ָ', 'ֹ', 'ֻ', 'ּ', 'ׁ', 'ׂ'];
+const PT_NAME = ['shewa', 'hatef patah', 'hatef segol', 'hatef qamets', 'hireq', 'tsere', 'segol', 'patah', 'qamets', 'holem', 'qibbuts', 'dagesh', 'shin dot', 'sin dot'];
+/* physical keys -> Hebrew in Hebrew answer boxes. Points sit on the number row in both layouts; Shift+- is maqqef. */
+const KBL = {
+  phon: {a: 'א', b: 'ב', g: 'ג', d: 'ד', h: 'ה', v: 'ו', z: 'ז', x: 'ח', u: 'ט', y: 'י', k: 'כ', K: 'ך', l: 'ל', m: 'מ', M: 'ם', n: 'נ', N: 'ן', s: 'ס', o: 'ע', p: 'פ', P: 'ף', c: 'צ', C: 'ץ', q: 'ק', r: 'ר', w: KB_LET[25], W: KB_LET[26], t: 'ת', f: 'פ', j: 'ט', i: 'י'},
+  il: {t: 'א', c: 'ב', d: 'ג', s: 'ד', v: 'ה', u: 'ו', z: 'ז', j: 'ח', y: 'ט', h: 'י', f: 'כ', l: 'ך', k: 'ל', n: 'מ', o: 'ם', b: 'נ', i: 'ן', x: 'ס', g: 'ע', p: 'פ', ';': 'ף', m: 'צ', '.': 'ץ', e: 'ק', r: 'ר', a: 'ש', ',': 'ת'}
+};
+const PTK = Object.assign(Object.fromEntries(['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', ']', '['].map((k, i) => [k, KB_PTS[i]])), {'_': '־'});
+function keyHint(ch) {
+  if (P.kbl === 'off' || !KBL[P.kbl]) return '';
+  const L = KBL[P.kbl], f = c => Object.keys(L).find(x => L[x] === c);
+  const k = f(ch) ?? f(ch[0]) ?? Object.keys(PTK).find(x => PTK[x] === ch);
+  return k == null ? '' : /^[A-Z]$/.test(k) ? '⇧' + k : k;
+}
+function kbd(id) {
+  const k = (ch, lab, name) => { const h = keyHint(ch); return `<button type="button" class="key" tabindex="-1" data-act="key" data-arg="${id}|${ch}" aria-label="${esc(name || ch)}${h ? ', key ' + esc(h) : ''}">${lab || ch}${h ? `<span class="kh" aria-hidden="true">${esc(h)}</span>` : ''}</button>`; };
+  const help = P.kbl === 'off' ? '' : `<p class="kbhelp keyhint" dir="ltr" lang="en">Your keyboard types Hebrew here (${P.kbl === 'il' ? 'Israeli layout' : 'phonetic'}): press the small letter shown on each key${P.kbl === 'phon' ? ', with <kbd>⇧</kbd> for final forms and sin' : ''}${P.cons ? '' : '. Vowels: <kbd>1</kbd>–<kbd>0</kbd>, qibbuts <kbd>-</kbd>, dagesh <kbd>=</kbd>, shin dot <kbd>]</kbd>, sin dot <kbd>[</kbd>'}. <kbd>Enter</kbd> checks. Change the layout in Settings.</p>`;
+  return `<div class="kbd" dir="rtl" lang="he" aria-label="Hebrew keyboard">
+    <div class="krow">${KB_LET.map(c => k(c)).join('')}</div>
+    ${P.cons ? '' : `<div class="krow pts">${KB_PTS.map((c, i) => k(c, (i > 11 ? 'ש' : 'ב') + c, PT_NAME[i])).join('')}</div>`}
+    <div class="krow ctl">${k(' ', 'space', 'space')}${k('־', '־', 'maqqef')}${k('BS', '⌫', 'delete')}</div>${help}</div>`;
+}
+const FACET_Q = {W: 'Type the Hebrew word', S: 'Type how it sounds', M: 'Type the meaning'};
+function typeBox(id, facet, label, done, value) {
+  const he = facet === 'W';
+  return `<div class="tbox"><label for="${id}">${esc(label || FACET_Q[facet])}${he && P.cons ? ' <span class="small">(consonants are enough)</span>' : ''}</label>
+    <input id="${id}" class="tin ${he ? 'he' : ''}" ${he ? 'dir="rtl" lang="he" inputmode="none"' : ''} autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(value || '')}" ${done ? 'disabled' : ''}>
+    ${he && !done ? kbd(id) : ''}</div>`;
+}
+function keyPress(arg) {
+  const [id, ch] = arg.split('|'), el = document.getElementById(id);
+  if (!el || el.disabled) return;
+  const a = el.selectionStart ?? el.value.length, b = el.selectionEnd ?? a;
+  if (ch === 'BS') {
+    const cut = el.value.slice(0, a === b ? Math.max(0, a - 1) : a);   // one letter or one point
+    el.value = cut + el.value.slice(b); el.setSelectionRange(cut.length, cut.length);
+  } else {
+    el.value = el.value.slice(0, a) + ch + el.value.slice(b); el.setSelectionRange(a + ch.length, a + ch.length);
+  }
+  el.focus({preventScroll: true});
+}
+function flashKey(id, ch) {
+  const b = [...document.querySelectorAll('.key[data-act="key"]')].find(x => x.dataset.arg === id + '|' + ch);
+  if (b) { b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 140); }
+}
+/* physical keyboard in a Hebrew box: mapped keys become Hebrew; a real Hebrew system layout passes straight through */
+document.addEventListener('keydown', e => {
+  const el = e.target;
+  if (!el.matches || !el.matches('input.tin.he') || el.disabled || P.kbl === 'off' || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+  let k = e.key;
+  if (k === 'Backspace') { flashKey(el.id, 'BS'); return; }
+  if (k.length !== 1 || k === ' ') return;
+  if (/[a-z]/i.test(k)) k = e.shiftKey ? k.toUpperCase() : k.toLowerCase();
+  const L = KBL[P.kbl] || KBL.phon, ch = L[k] ?? L[k.toLowerCase()] ?? PTK[k];
+  if (ch == null) {
+    if (/^[\x21-\x7e]$/.test(k)) { e.preventDefault(); if (/[a-z]/i.test(k)) note('No Hebrew letter on "' + k + '" in the ' + (P.kbl === 'il' ? 'Israeli' : 'phonetic') + ' layout. The small letters on the on-screen keys show where each one is.'); }
+    return;
+  }
+  e.preventDefault(); keyPress(el.id + '|' + ch); flashKey(el.id, ch);
+}, true);
+/* the line under a typed answer; override buttons call act 'ovr' with the group */
+function verdictLine(v, answerHtml, grp, act) {
+  act = act || 'ovr';
+  if (v === 'right' || v === 'ok') return `<div class="verdict right"><b><span aria-hidden="true">✓ </span>Correct.</b> ${answerHtml}</div>`;
+  if (v === 'close') return `<div class="verdict close"><b><span aria-hidden="true">≈ </span>Close.</b> The answer is ${answerHtml}. <button type="button" class="btn small alt" data-act="${act}" data-arg="${grp}">Count it</button></div>`;
+  return `<div class="verdict wrong"><b><span aria-hidden="true">✗ </span>Not quite.</b> Answer: ${answerHtml} <button type="button" class="btn small alt" data-act="${act}" data-arg="${grp}">Mark as correct</button></div>`;
+}
+
+/* ---- practice.js ---- */
+/* practice.js: Flashcards, Rounds (v1 "Learn"), Double choice, Quiz; the shared rounds engine. */
+const ACT = {}, KEY = {};   // click actions (data-act) and per-view key handlers
+const SUBS = [['rounds', 'Rounds'], ['double', 'Double choice'], ['flash', 'Flashcards'], ['quiz', PRIVATE ? 'Drill quiz' : 'Quiz']];
+const TYPED = {flash: 1, rounds: 1, double: 1};
+const K = s => '<kbd>' + s + '</kbd>';
+const keysLine = s => `<p class="small keyhint shortcuts">${s}</p>`;
+function practiceSub() {
+  return `<div class="subtabs" role="tablist" aria-label="Practice modes">${SUBS.map(([k, t]) => `<button role="tab" type="button" data-act="sub" data-arg="${k}" aria-selected="${S.sub === k}" tabindex="${S.sub === k ? 0 : -1}">${t}</button>`).join('')}</div>`;
+}
+ACT.typing = () => { setPref('typing', !P.typing); render(); };
+ACT.cons = () => { setPref('cons', !P.cons); render(); };
+ACT.key = arg => keyPress(arg);
+const inputVal = id => (document.getElementById(id) || {}).value || '';
+
+/* ---------- Flashcards ---------- */
+const V = {deck: [], i: 0, flip: false, dir: store.get('dir', 'he'), known: store.get('known', {}), sig: '', res: null};
+function viewFlash(v) {
+  const ws = words();
+  if (!ws.length) { v.innerHTML = empty('No words in this chapter range.'); return; }
+  const sig = R.join('-');
+  if (V.sig !== sig || !V.deck.length) { V.deck = shuffle(ws); V.i = 0; V.flip = false; V.sig = sig; V.res = null; }
+  const w = V.deck[V.i % V.deck.length], known = ws.filter(x => V.known[x.he]).length, he = V.dir === 'he';
+  const hebrew = `<div class="wordrow">${heBlock(w.he, 'big')}${spk(w.tts, w.he, 'lg')}</div>`;
+  const front = he ? hebrew : `<div class="qen">${esc(glossOf(w))}</div>`;
+  const ans = `<div class="reveal">${he ? `<b>${esc(glossOf(w))}</b>` : hebrew}<div>${sayHtml(w.pr)} <i>${esc(w.tr)}</i></div>${w.note ? `<div class="meta">${heSpan(w.note)}</div>` : ''}</div>`;
+  const typed = P.typing, facet = he ? 'M' : 'W';
+  MODE = {sum: 'Direction: ' + (he ? 'Hebrew → English' : 'English → Hebrew'), typing: 1};
+  let body, acts;
+  if (!V.flip) {
+    body = typed ? typeBox('fin', facet) : '<div class="meta">Tap the card or press Space to show the answer</div>';
+    acts = typed ? '<button type="button" class="btn" data-act="fcheck">Check</button><button type="button" class="btn alt" data-act="fc" data-arg="flip">Show answer</button>'
+      : '<button type="button" class="btn" data-act="fc" data-arg="flip">Show answer</button>';
+  } else {
+    body = (V.res ? verdictLine(V.res, he ? esc(glossOf(w)) : heBlock(w.he), 'fc') : '') + ans;
+    acts = V.res === 'right' || V.res === 'ok' ? '<button type="button" class="btn" data-act="fc" data-arg="got">Next</button>'
+      : '<button type="button" class="btn red" data-act="fc" data-arg="again">Again</button><button type="button" class="btn" data-act="fc" data-arg="got">Got it</button>';
+  }
+  const fkeys = !V.flip ? (typed ? `${K('Enter')} check · ${K('Esc')} show answer` : `${K('Space')} show answer`) + (he ? ` · ${K('P')} play` : '')
+    : `${K('Space')} or ${K('→')} got it · ${K('←')} again` + (V.res && V.res !== 'right' && V.res !== 'ok' ? ` · ${K('C')} count it` : '') + ` · ${K('P')} play`;
+  v.innerHTML = `<div class="score"><span>Card ${V.i % V.deck.length + 1} of ${V.deck.length} · Ch ${w.ch}</span><span>${known} of ${ws.length} marked known</span></div>
+  <div class="pbar"><i style="width:${known / ws.length * 100}%"></i></div>
+  <div class="card ${V.flip || typed ? '' : 'tap'}" id="fc" ${V.flip || typed ? '' : 'data-act="fc" data-arg="flip"'}>${front}${body}<div class="row act">${acts}</div></div>${keysLine(fkeys)}
+  <div class="row"><button type="button" class="btn alt" data-act="fc" data-arg="dir" aria-label="Direction: ${he ? 'Hebrew to English' : 'English to Hebrew'}, press to switch">Direction: ${he ? 'Hebrew → English' : 'English → Hebrew'} ⇄</button><button type="button" class="btn alt" data-act="fc" data-arg="shuf">Shuffle</button><button type="button" class="btn alt" data-act="fc" data-arg="reset">Clear known</button></div>`;
+}
+ACT.fc = a => {
+  const w = V.deck[V.i % V.deck.length];
+  if (a === 'flip') { V.flip = true; V.res = null; }
+  else if (a === 'got') { V.known[w.he] = 1; store.set('known', V.known); V.i++; V.flip = false; V.res = null; }
+  else if (a === 'again') { V.deck.splice(Math.min(V.deck.length, V.i % V.deck.length + 4), 0, w); V.i++; V.flip = false; V.res = null; }
+  else if (a === 'dir') { V.dir = V.dir === 'he' ? 'en' : 'he'; store.set('dir', V.dir); V.flip = false; V.res = null; }
+  else if (a === 'shuf') V.deck = [];
+  else if (a === 'reset') { words().forEach(x => delete V.known[x.he]); store.set('known', V.known); }
+  render();
+};
+ACT.fcheck = () => {
+  const w = V.deck[V.i % V.deck.length];
+  V.res = V.dir === 'he' ? judge('M', inputVal('fin'), glossOf(w)) : judge('W', inputVal('fin'), w.he);
+  V.flip = true; render();
+};
+KEY.flash = e => {
+  if (e.target.closest('input')) {
+    if (e.key === 'Enter' && !V.flip) { e.preventDefault(); ACT.fcheck(); }
+    else if (e.key === 'Escape' && !V.flip) { e.preventDefault(); ACT.fc('flip'); }
+    return;
+  }
+  if (e.key === ' ') { e.preventDefault(); ACT.fc(V.flip ? 'got' : 'flip'); }
+  else if (V.flip && (e.key === 'ArrowLeft' || e.key === '1')) ACT.fc('again');
+  else if (V.flip && (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === '2')) ACT.fc('got');
+  else if (V.flip && V.res && V.res !== 'right' && V.res !== 'ok' && /^[cC]$/.test(e.key)) ACT.ovr('fc');
+  else if (!V.flip && e.key === 'Escape') ACT.fc('flip');
+};
+
+/* ---------- rounds engine (shared by Rounds, Double choice, Quiz) ----------
+   pool [{key,...}], need = correct first tries to master, rounds of `size`, misses come back 2 cards later
+   and lead the next round. save: {lvl: storeKey} keeps mastery between visits. */
+const G = {};
+function sess(mode, sig, mk) {
+  let g = G[mode];
+  if (!g || g.sig !== sig) {
+    g = G[mode] = Object.assign({sig, mode, need: 1, size: 8, saved: null, lvl: {}, queue: [], round: 0, phase: 'new', q: null, done: false,
+      right: 0, wrong: 0, rw: {}, rFirst: 0, rN: 0, rMiss: [], missed: {}, cr: 0}, mk());
+    g.pool.forEach(p => { g.lvl[p.key] = g.saved ? Math.min(g.saved[p.key] || 0, g.need) : 0; });
+  }
+  return g;
+}
+function startRound(g) {
+  const left = g.pool.filter(p => g.lvl[p.key] < g.need);
+  if (!left.length) { g.phase = 'done'; return; }
+  left.sort((a, b) => (g.missed[b.key] ? 1 : 0) - (g.missed[a.key] ? 1 : 0) || g.lvl[b.key] - g.lvl[a.key]);
+  const pick = left.slice(0, g.size);
+  Object.assign(g, {queue: shuffle(pick.map(p => p.key)), rw: {}, rFirst: 0, rN: pick.length, rMiss: [], phase: 'q', q: null, done: false});
+  g.round++;
+}
+function score(g, right) {
+  const key = g.queue.shift();
+  if (right) { g.right++; if (!g.rw[key]) { g.rFirst++; g.lvl[key] = Math.min(g.need, g.lvl[key] + 1); } }
+  else {
+    g.wrong++; g.rw[key] = 1; g.lvl[key] = 0; g.missed[key] = 1;
+    if (!g.rMiss.includes(key)) g.rMiss.push(key);
+    g.queue.splice(Math.min(2, g.queue.length), 0, key);
+  }
+  if (g.saved) { g.saved[key] = g.lvl[key]; store.set(g.savedKey, g.saved); }
+  if (g.onScore) g.onScore(key, right);
+}
+function advance(g) {
+  g.q = null; g.done = false; g.res = null; g.input = g.inA = g.inB = '';
+  if (!g.queue.length) g.phase = g.pool.some(p => g.lvl[p.key] < g.need) ? 'round' : 'done';
+  render(); toCard();
+}
+/* bring the working card into view without jumping when it is already there */
+function toCard() {
+  const c = $('#view .card'); if (!c) return;
+  const r = c.getBoundingClientRect(), top = $('header.top').getBoundingClientRect().bottom;
+  if (r.top < top || r.top > innerHeight * .6) c.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+/* the item on screen; kept on g because multiple choice scores (and shifts the queue) as soon as it is answered */
+const cur = g => { if (!g.q) g.cur = g.pool.find(p => p.key === g.queue[0]); return g.cur; };
+/* header + round/done cards; returns html of the header, or null after drawing a full card */
+function engineFrame(g, v, ctl, missRow, doneExtra) {
+  const n = g.pool.length;
+  MODE.html = ctl;
+  if (!n) { v.innerHTML = empty('Nothing to practice in this chapter range.'); return null; }
+  if (g.phase === 'new') startRound(g);
+  const m = g.pool.filter(p => g.lvl[p.key] >= g.need).length, f = g.need > 1 ? g.pool.filter(p => g.lvl[p.key] > 0 && g.lvl[p.key] < g.need).length : 0;
+  const stat = g.need > 1 ? `${m} mastered · ${f} familiar · ${n - m - f} new` : `${m} of ${n} done · ${n - m} to go`;
+  const head = `<div class="score"><span>${stat}</span><span>${g.round ? 'Round ' + g.round : ''}</span></div><div class="pbar seg"><i class="m" style="width:${m / n * 100}%"></i><i class="f" style="width:${f / n * 100}%"></i></div>`;
+  if (g.phase === 'done') {
+    v.innerHTML = head + `<div class="card"><p class="qen">All ${n} mastered</p><p class="meta">${g.right} right · ${g.wrong} missed this session</p><div class="row"><button type="button" class="btn" data-act="eng" data-arg="restart">Start over</button>${doneExtra || ''}</div></div>`;
+    return null;
+  }
+  if (g.phase === 'round') {
+    const rows = g.rMiss.map(k => missRow(g.pool.find(x => x.key === k))).join('');
+    v.innerHTML = head + `<div class="card"><p class="qen">Round ${g.round} done</p><p class="meta">${g.rFirst} of ${g.rN} right on the first try</p>${rows ? `<div class="why"><b>Coming back next round:</b>${rows}</div>` : ''}<div class="row"><button type="button" class="btn" data-act="eng" data-arg="cont">Next round →</button></div></div>`;
+    return null;
+  }
+  return head;
+}
+const curG = () => G[S.sub];
+ACT.eng = a => {
+  const g = curG(); if (!g) return;
+  if (a === 'cont') { startRound(g); render(); }
+  else if (a === 'next' && g.done) { if (g.pending != null) { score(g, g.pending); g.pending = null; } advance(g); }
+  else if (a === 'restart') { if (g.saved) { g.pool.forEach(p => delete g.saved[p.key]); store.set(g.savedKey, g.saved); } delete G[S.sub]; render(); }
+};
+/* typed answers: scoring waits for Next so that 'Count it' / 'Mark as correct' can still change the result */
+ACT.ovr = grp => {
+  if (grp === 'fc') { V.res = 'ok'; ACT.fc('got'); return; }
+  const g = curG(); if (!g || !g.res) return;
+  g.res[grp] = 'ok'; g.pending = Object.values(g.res).every(x => x === 'right' || x === 'ok'); render();
+};
+function engineKeys(g, e, check, idk) {
+  if (e.key === 'Escape' && g.phase === 'q' && !g.done && idk) { e.preventDefault(); idk(); return true; }
+  if (e.target.closest('input')) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (g.done) ACT.eng('next');
+      else {   // Enter moves to the next empty answer box, then checks
+        const ins = [...e.target.closest('.card').querySelectorAll('input.tin:not([disabled])')], i = ins.indexOf(e.target);
+        if (i >= 0 && i < ins.length - 1) ins[i + 1].focus(); else check();
+      }
+    }
+    return true;
+  }
+  if (g.phase === 'round' && (e.key === 'Enter' || e.key === 'ArrowRight')) { ACT.eng('cont'); return true; }
+  if (g.phase === 'q' && g.done && (e.key === 'Enter' || e.key === 'ArrowRight') && !e.target.closest('button')) { ACT.eng('next'); return true; }
+  // typed answers: C counts a missed answer as right (same as the Count it / Mark as correct button)
+  if (g.phase === 'q' && g.done && g.pending != null && g.res && /^[cC]$/.test(e.key)) { const k = Object.keys(g.res).find(x => g.res[x] !== 'right' && g.res[x] !== 'ok'); if (k) ACT.ovr(k); return true; }
+  return false;
+}
+
+/* ---------- Rounds (vocab multiple choice in rounds; v1 "Learn", same stored progress) ---------- */
+const vk = w => w.ch + '|' + w.he;
+const LS = {lvl: store.get('lvl', {}), miss: store.get('miss', {}), dir: store.get('ldir', 'mix'), only: false};
+function vocabOpts(w, val) {
+  const ans = val(w), all = D.vocab.filter(x => x !== w && val(x) !== ans && x.he !== w.he);
+  const tiers = [all.filter(x => x.pos === w.pos && inR(x.ch)), all.filter(x => x.pos === w.pos), all.filter(x => inR(x.ch)), all];
+  const out = [], seen = new Set([ans]);
+  for (const t of tiers) for (const x of shuffle(t)) { if (out.length >= 3) break; const v = val(x); if (!seen.has(v)) { seen.add(v); out.push(v); } }
+  return shuffle([ans, ...out]);
+}
+
+/* ---------- Rounds: optional endings / paradigm forms / parsing / sentences ---------- */
+const RX = {vocab: 'Vocabulary', endings: 'Endings', forms: 'Paradigm forms', parse: 'Parsing drills', sent: 'Sentences & writing'};
+LS.mix = store.get('rmix', {vocab: 1});
+const PE = [['ָה', '3fs', 'she', 'קָֽטְלָה'], ['תָּ', '2ms', 'you (m.)', 'קָטַ֫לְתָּ'], ['תְּ', '2fs', 'you (f.)', 'קָטַלְתְּ'], ['תִּי', '1cs', 'I', 'קָטַ֫לְתִּי'],
+  ['וּ', '3cp', 'they', 'קָֽטְלוּ'], ['תֶּם', '2mp', 'you all (m.)', 'קְטַלְתֶּם'], ['תֶּן', '2fp', 'you all (f.)', 'קְטַלְתֶּן'], ['נוּ', '1cp', 'we', 'קָטַ֫לְנוּ']];
+function roundExtras() {
+  const on = LS.mix, out = [], priv = PRIVATE && EXT.drills ? EXT.drills(null) : [];
+  const isEnd = x => x.s.id === '6-B' && +x.it.n <= 10, isPara = x => x.s.id === '6-A', add = x => out.push(Object.assign({}, x, {key: 'x|' + x.key, x: 1}));
+  if (on.endings) {
+    if (inR(4)) { const lab = e => `Perfect ${e[1]} (${e[2]})`; PE.forEach(e => out.push({key: 'x|pe|' + e[1], x: 1, ch: 4, label: 'Perfect endings', task: 'Which person, gender and number does this perfect ending mark?', q: 'xxx + ' + e[0], c: lab(e), w: shuffle(PE.filter(o => o !== e)).slice(0, 3).map(lab), a: esc(lab(e)) + ' · ' + heSpan(e[3])})); }
+    priv.filter(x => x.c && isEnd(x)).forEach(add);
+  }
+  if (on.forms) { formQs().forEach(add); priv.filter(x => x.c && isPara(x)).forEach(add); }
+  if (on.parse) priv.filter(x => x.c && !isEnd(x) && !isPara(x)).forEach(add);
+  if (on.sent) priv.filter(x => x.self).forEach(add);
+  return out;
+}
+function viewRoundX(v, g, p, head) {
+  const he = p.qHe || isHe(p.q), qr = typeof qrules === 'function' ? qrules(p.ch) : '';
+  const qh = `<p class="meta">${heSpan(p.label || 'Ch ' + p.ch)} · ${g.queue.length} left in round</p><p class="meta">${heSpan(p.task)}</p><div class="${he ? 'q he' : 'qen'}" ${he ? 'lang="he" dir="rtl"' : ''}>${he ? esc(p.q) : heSpan(p.q)}</div>`;
+  if (p.self) {
+    if (!g.q) g.q = {self: 1, shown: false};
+    v.innerHTML = head + `<div class="card">${qh}${g.q.shown ? `<div class="why"><b>Answer:</b> ${p.a}${p.why ? `<div>${heSpan(p.why)}</div>` : ''}<div class="small">Mark yourself honestly: misses come back.</div></div>` : '<p class="meta">Work it out on paper or aloud, then check.</p>'}
+      <div class="row act">${g.q.shown ? '<button type="button" class="btn" data-act="rself" data-arg="got">I got it</button><button type="button" class="btn alt" data-act="rself" data-arg="miss">I missed it</button>' : '<button type="button" class="btn" data-act="rself" data-arg="show">Show answer</button>'}</div></div>`
+      + qr + keysLine(g.q.shown ? `${K('1')} got it · ${K('2')} missed it` : `${K('Space')} show answer`);
+    return;
+  }
+  if (!g.q) { g.q = {ans: p.c, opts: shuffle([p.c, ...(p.w || [])])}; g.picked = null; }
+  const heO = g.q.opts.every(isHe), ok = g.done && g.picked === p.c;
+  v.innerHTML = head + `<div class="card">${qh}<div class="opts">${g.q.opts.map((o, k) => { let c = 'opt' + (heO ? ' he' : ''); if (g.done) { if (o === p.c) c += ' right'; else if (o === g.picked) c += ' wrong'; } return `<button type="button" class="${c}" data-act="rpick" data-arg="${k}" ${g.done ? 'disabled' : ''}>${heO ? heBlock(o) : heSpan(o)}</button>`; }).join('')}</div>
+    ${g.done ? `<div class="why ${ok ? 'good' : 'bad'}"><b>${ok ? '✓ Correct.' : g.picked == null ? 'Answer:' : '✗ Not quite.'}</b> ${p.a}${p.why ? `<div>${heSpan(p.why)}</div>` : ''}${ok ? '' : '<div class="small">This one will come back.</div>'}</div>` : ''}
+    <div class="row act">${g.done ? '<button type="button" class="btn" data-act="eng" data-arg="next">Next →</button>' : '<button type="button" class="linkbtn" data-act="rpick" data-arg="-1">I don\'t know</button>'}</div></div>`
+    + qr + keysLine(g.done ? `${K('Enter')} next` : `${K('1')}–${K('4')} choose · ${K('Esc')} I don't know`);
+}
+ACT.rself = a => { const g = G.rounds; if (!g || !g.q) return; if (a === 'show') { g.q.shown = true; render(); } else if (g.q.shown) { score(g, a === 'got'); advance(g); } };
+ACT.rmix = k => { LS.mix = Object.assign({}, LS.mix, {[k]: !LS.mix[k]}); if (!Object.values(LS.mix).some(Boolean)) LS.mix.vocab = 1; store.set('rmix', LS.mix); render(); };
+function roundsSess() {
+  return sess('rounds', [R, LS.dir, LS.only, JSON.stringify(LS.mix)].join('|'), () => {
+    let ws = LS.mix.vocab ? words() : []; if (LS.only) ws = ws.filter(w => LS.miss[vk(w)]);
+    let xs = roundExtras(); if (LS.only) xs = xs.filter(x => LS.miss[x.key]);
+    return {pool: shuffle([...ws.map(w => ({key: vk(w), w})), ...xs]), need: 2, saved: LS.lvl, savedKey: 'lvl',
+      onScore: (key, right) => { if (!right) LS.miss[key] = (LS.miss[key] || 0) + 1; else if (LS.only && LS.lvl[key] >= 2) delete LS.miss[key]; store.set('miss', LS.miss); }};
+  });
+}
+function viewRounds(v) {
+  const g = roundsSess(), mc = words().filter(w => LS.miss[vk(w)]).length;
+  MODE = {sum: Object.keys(RX).filter(k => LS.mix[k]).map(k => RX[k]).join(' + ') + ' · ' + {mix: 'Mixed directions', he: 'Hebrew → English', en: 'English → Hebrew'}[LS.dir] + (LS.only ? ' · missed only' : ''), typing: 1};
+  const ctl = `<div class="chips">${chip('data-act="ldir" data-arg="mix"', 'Mixed', LS.dir === 'mix')}${chip('data-act="ldir" data-arg="he"', 'Hebrew → English', LS.dir === 'he')}${chip('data-act="ldir" data-arg="en"', 'English → Hebrew', LS.dir === 'en')}${chip('data-act="lonly"', 'Missed only (' + mc + ')', LS.only)}<button type="button" class="linkbtn" data-act="lreset">${g.cr ? 'Tap again to confirm reset' : 'Reset progress'}</button></div>`
+    + `<div class="chips incl" role="group" aria-label="Include in rounds"><span class="small">Include:</span>${Object.entries(RX).filter(([k]) => PRIVATE || !['parse', 'sent'].includes(k)).map(([k, t]) => chip(`data-act="rmix" data-arg="${k}"`, t, LS.mix[k])).join('')}</div>`;
+  const head = engineFrame(g, v, ctl, p => p.x ? `<div>${heSpan(p.q)} → ${p.a}</div>` : `<div>${heBlock(p.w.he, 'mid')} ${esc(glossOf(p.w))}</div>`,
+    mc && !LS.only ? `<button type="button" class="btn alt" data-act="lonly">Practice ${mc} missed</button>` : '');
+  if (head == null) return;
+  const p = cur(g), w = p.w;
+  if (p.x) { viewRoundX(v, g, p, head); return; }
+  if (!g.q) { const d = LS.dir === 'mix' ? (Math.random() < .5 ? 'he' : 'en') : LS.dir, val = x => d === 'he' ? glossOf(x) : x.he; g.q = {d, ans: val(w), opts: vocabOpts(w, val)}; g.picked = null; g.input = ''; }
+  const q = g.q, heQ = q.d === 'he', typed = P.typing;
+  const full = `${heBlock(w.he, 'mid')}${spk(w.tts, w.he)} = ${esc(glossOf(w))} · ${sayHtml(w.pr)} <i>${esc(w.tr)}</i>${w.note ? `<div class="small">${heSpan(w.note)}</div>` : ''}`;
+  let body;
+  if (typed) {
+    body = typeBox('rin', heQ ? 'M' : 'W', null, g.done, g.input) + (g.done ? verdictLine(g.res.a, full, 'a') : '');
+  } else {
+    body = `<div class="opts">${q.opts.map((o, k) => { let c = 'opt' + (heQ ? '' : ' he'); if (g.done) { if (o === q.ans) c += ' right'; else if (o === g.picked) c += ' wrong'; } return `<button type="button" class="${c}" data-act="rpick" data-arg="${k}" ${g.done ? 'disabled' : ''}>${heQ ? esc(o) : heBlock(o)}</button>`; }).join('')}</div>`
+      + (g.done ? `<div class="why ${g.picked === q.ans ? 'good' : 'bad'}"><b>${g.picked === q.ans ? '✓ Correct.' : g.picked == null ? 'Answer:' : '✗ Not quite.'}</b> ${full}${g.picked === q.ans ? '' : '<div class="small">This one will come back.</div>'}</div>` : '');
+  }
+  const acts = g.done ? '<button type="button" class="btn" data-act="eng" data-arg="next">Next →</button>'
+    : typed ? '<button type="button" class="btn" data-act="rcheck">Check</button><button type="button" class="linkbtn" data-act="ridk">I don\'t know</button>' : '<button type="button" class="linkbtn" data-act="ridk">I don\'t know</button>';
+  const rk = g.done ? `${K('Enter')} next` + (g.pending != null && g.res && g.res.a !== 'right' && g.res.a !== 'ok' ? ` · ${K('C')} mark as correct` : '') + ` · ${K('P')} play`
+    : (typed ? `${K('Enter')} check` : `${K('1')}–${K('4')} choose`) + ` · ${K('Esc')} I don't know` + (heQ ? ` · ${K('P')} play` : '');
+  v.innerHTML = head + `<div class="card"><p class="meta">Ch ${w.ch} · ${g.queue.length} left in round · ${(typed ? 'Type' : 'Choose') + (heQ ? ' the English meaning' : ' the Hebrew word')}</p>
+    ${heQ ? `<div class="wordrow">${heBlock(w.he, 'q')}${spk(w.tts, w.he, 'lg')}</div>` : `<div class="qen">${esc(glossOf(w))}</div>`}${body}<div class="row act">${acts}</div></div>` + keysLine(rk);
+}
+ACT.rpick = k => { const g = G.rounds; if (g.done) return; g.picked = k < 0 ? null : g.q.opts[+k]; g.done = true; score(g, g.picked === g.q.ans); render(); };
+ACT.ridk = () => { const g = G.rounds; if (P.typing && !g.cur.x) { g.input = inputVal('rin'); g.res = {a: 'wrong'}; g.pending = false; g.done = true; render(); } else ACT.rpick(-1); };
+ACT.rcheck = () => {
+  if (G.rounds.cur.x) return;
+  const g = G.rounds, w = g.cur.w; g.input = inputVal('rin');
+  g.res = {a: g.q.d === 'he' ? judge('M', g.input, glossOf(w)) : judge('W', g.input, w.he)};
+  g.pending = g.res.a === 'right'; g.done = true; render();
+};
+ACT.ldir = d => { LS.dir = d; store.set('ldir', d); render(); };
+ACT.lonly = () => { LS.only = !LS.only; if (LS.only) words().forEach(w => { if (LS.miss[vk(w)]) delete LS.lvl[vk(w)]; }); store.set('lvl', LS.lvl); render(); };
+ACT.lreset = () => {
+  const g = G.rounds;
+  if (!g.cr) { g.cr = 1; render(); return; }
+  words().forEach(w => { delete LS.lvl[vk(w)]; delete LS.miss[vk(w)]; }); LS.only = false; store.set('lvl', LS.lvl); store.set('miss', LS.miss); delete G.rounds; render();
+};
+KEY.rounds = e => {
+  const g = G.rounds; if (!g) return;
+  const xp = g.phase === 'q' && g.queue.length && cur(g);
+  if (xp && xp.self) {
+    if (engineKeys(g, e, () => {})) return;
+    if (!g.q || !g.q.shown) { if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest('button,a,summary')) { e.preventDefault(); ACT.rself('show'); } }
+    else if (e.key === '1') ACT.rself('got'); else if (e.key === '2') ACT.rself('miss');
+    return;
+  }
+  if (engineKeys(g, e, ACT.rcheck, ACT.ridk)) return;
+  if (g.phase === 'q' && !g.done && (!P.typing || (xp && xp.x)) && /^[1-4]$/.test(e.key)) ACT.rpick(+e.key - 1);
+};
+
+/* ---------- Double choice: one facet given, pick (or type) the other two ---------- */
+const FN = {W: 'word', S: 'sound', M: 'meaning'};
+const FV = {W: w => w.he, S: w => w.tts, M: w => glossOf(w)};
+const PAIRS = ['WSM', 'WMS', 'SWM', 'SMW', 'MWS', 'MSW'];   // prompt, group A, group B
+const DC = {mode: store.get('dcmode', 'mix'), lvl: store.get('dclvl', {})};
+const consOf = he => heNorm(he, true);
+/* look-alike score: shared consonants, same consonants with other vowels, respelling distance, same part of speech/gender, in range */
+function sim(w, x) {
+  const a = consOf(w.he), b = consOf(x.he);
+  let shared = 0; const pool = b.split('');
+  for (const c of a) { const i = pool.indexOf(c); if (i >= 0) { shared++; pool.splice(i, 1); } }
+  const pa = (w.pr || '').toLowerCase(), pb = (x.pr || '').toLowerCase();
+  return shared / Math.max(a.length, b.length, 1) * 3 + (a === b ? 3 : 0) + (1 - lev(pa, pb) / Math.max(pa.length, pb.length, 1)) * 2
+    + (x.pos === w.pos ? 1.5 : 0) + (x.gender && x.gender === w.gender ? .5 : 0) + (inR(x.ch) ? 2 : 0) + Math.random() * 1.5;
+}
+/* three distractors for facet f; never the answer's value, never an entry that shares the prompt facet p (homographs) */
+function distract(w, f, p, n = 3) {
+  const ans = FV[f](w), seen = new Set([ans]), out = [];
+  // word options share the answer's style (pointed or bare root), or the odd one out gives the answer away
+  const style = x => /[\u05b0-\u05bc]/.test(x.he);
+  const cands = D.vocab.filter(x => x !== w && x.tts && FV[f](x) && FV[p](x) !== FV[p](w) && (f !== 'W' || style(x) === style(w))).map(x => [sim(w, x), x]).sort((a, b) => b[0] - a[0]);
+  for (const [, x] of cands) { const v = FV[f](x); if (seen.has(v)) continue; seen.add(v); out.push(x); if (out.length === n) break; }
+  return out;
+}
+function dcItem(w, pair) { return {pair, A: shuffle([w, ...distract(w, pair[1], pair[0])]), B: shuffle([w, ...distract(w, pair[2], pair[0])]), a: null, b: null}; }
+function dcSess() {
+  return sess('double', [R, DC.mode].join('|'), () => ({pool: shuffle(words().filter(w => w.tts).map(w => ({key: w.id, w}))), need: 2, saved: DC.lvl, savedKey: 'dclvl'}));
+}
+const pairLabel = p => FN[p[0]][0].toUpperCase() + FN[p[0]].slice(1) + ' → ' + FN[p[1]] + ' + ' + FN[p[2]];
+function optHtml(f, x, i, grp) {
+  if (f === 'W') return heBlock(x.he, 'optw');
+  if (f === 'M') return esc(glossOf(x));
+  return `<span class="sndopt"><span class="spkicon" aria-hidden="true"></span>Sound ${i + 1}</span>${sayHtml(x.pr)}`;
+}
+function viewDouble(v) {
+  const g = dcSess();
+  MODE = {sum: DC.mode === 'mix' ? 'Mixed pairings' : pairLabel(DC.mode), typing: 1};
+  const ctl = `<div class="chips" role="group" aria-label="Pairing">${chip('data-act="dcmode" data-arg="mix"', 'Mixed', DC.mode === 'mix')}${PAIRS.map(p => chip(`data-act="dcmode" data-arg="${p}"`, pairLabel(p), DC.mode === p)).join('')}</div>`;
+  const head = engineFrame(g, v, ctl, p => `<div>${heBlock(p.w.he, 'mid')} ${sayHtml(p.w.pr)} ${esc(glossOf(p.w))}</div>`);
+  if (head == null) return;
+  const w = cur(g).w;
+  if (!g.q) { g.q = dcItem(w, DC.mode === 'mix' ? PAIRS[Math.floor(Math.random() * 6)] : DC.mode); g.autoplay = true; g.inA = g.inB = ''; }
+  const q = g.q, [pf, fa, fb] = q.pair, typed = P.typing;
+  const prompt = pf === 'W' ? `<div class="wordrow">${heBlock(w.he, 'q')}</div>` : pf === 'M' ? `<div class="qen">${esc(glossOf(w))}</div>`
+    : `<div class="wordrow"><button type="button" class="spk xl" data-tts="${esc(w.tts)}" aria-label="Play the word again (Space)" title="Play again (Space)"></button>${sayHtml(w.pr)}</div>`;
+  const group = (G_, f, sel, keys) => {
+    if (typed) return `<div class="grp">${typeBox('dc' + G_, f, 'Type the ' + FN[f], g.done, g['in' + G_])}${g.done ? verdictLine(g.res[G_], f === 'W' ? heBlock(w.he) : f === 'S' ? `<b>${esc(w.pr)}</b>` : esc(glossOf(w)), G_) : ''}</div>`;
+    const list = q[G_];
+    return `<div class="grp" role="radiogroup" aria-label="Which ${FN[f]}? keys ${keys.join(' ')}"><p class="glab">Which ${FN[f]}? <span class="small keyhint">keys ${keys.join(' ')}</span></p><div class="opts ${f === 'S' ? 'snd' : ''}">${list.map((x, i) => {
+      let c = 'opt' + (f === 'W' ? ' he' : '');
+      if (g.done) { if (FV[f](x) === FV[f](w)) c += ' right'; else if (i === sel) c += ' wrong'; }
+      return `<button type="button" role="radio" aria-checked="${i === sel}" class="${c}" data-act="dcpick" data-arg="${G_}|${i}" ${g.done ? 'aria-disabled="true"' : ''}>${optHtml(f, x, i, G_)}</button>`;
+    }).join('')}</div></div>`;
+  };
+  let res = '';
+  if (g.done) {
+    const ok = k => g.res[k] === 'right' || g.res[k] === 'ok', ra = ok('A'), rb = ok('B');
+    res = `<div class="why ${ra && rb ? 'good' : ra || rb ? 'half' : 'bad'}"><b>${ra && rb ? '✓ Both right.' : ra || rb ? `≈ Half right: ${FN[ra ? fa : fb]} right, ${FN[ra ? fb : fa]} wrong.` : '✗ Both wrong.'}</b> ${heBlock(w.he, 'mid')}${spk(w.tts, w.he)} ${sayHtml(w.pr)} = ${esc(glossOf(w))}${ra && rb ? '' : '<div class="small">This one comes back in a few cards; it counts only when both are right.</div>'}</div>`;
+  }
+  const ready = typed || (q.a != null && q.b != null);
+  const ovrK = g.done && g.pending != null ? ['A', 'B'].filter(x => g.res[x] !== 'right' && g.res[x] !== 'ok').map(x => K(x) + ' count the ' + FN[x === 'A' ? fa : fb]).join(' · ') : '';
+  const dk = g.done ? [`${K('Enter')} next`, ovrK, `${K('P')} play`].filter(Boolean).join(' · ')
+    : typed ? `${K('Enter')} next box, then check · ${K('Esc')} leaves the box`
+    : `${K('1')}–${K('4')} ${FN[fa]} · ${K('Q')} ${K('W')} ${K('E')} ${K('R')} ${FN[fb]} · ${K('Enter')} check` + (pf === 'S' ? ` · ${K('Space')} replay` : '');
+  v.innerHTML = head + `<div class="card dc"><p class="meta">Ch ${w.ch} · ${g.queue.length} left in round · ${esc(pairLabel(q.pair))}</p>${prompt}
+    <div class="groups">${group('A', fa, q.a, ['1', '2', '3', '4'])}${group('B', fb, q.b, ['Q', 'W', 'E', 'R'])}</div>${res}
+    <div class="row act">${g.done ? '<button type="button" class="btn" data-act="eng" data-arg="next">Next →</button>' : `<button type="button" class="btn" data-act="dccheck" ${ready ? '' : 'disabled'}>Check</button>`}</div></div>` + keysLine(dk);
+  if (g.autoplay && pf === 'S' && !g.done) { g.autoplay = false; speak(w.tts, $('.spk.xl')); }
+}
+ACT.dcmode = m => { DC.mode = m; store.set('dcmode', m); render(); };
+ACT.dcpick = arg => {
+  const g = G.double; if (!g || g.done) return;
+  const [grp, i] = arg.split('|'), f = grp === 'A' ? g.q.pair[1] : g.q.pair[2], x = g.q[grp][+i];
+  g.q[grp.toLowerCase()] = +i;
+  if (f === 'S') speak(x.tts);
+  render();
+};
+ACT.dccheck = () => {
+  const g = G.double; if (!g || g.done) return;
+  const w = g.cur.w, [, fa, fb] = g.q.pair;
+  if (P.typing) {
+    g.inA = inputVal('dcA'); g.inB = inputVal('dcB');
+    g.res = {A: judge(fa, g.inA, fa === 'S' ? w.pr : FV[fa](w)), B: judge(fb, g.inB, fb === 'S' ? w.pr : FV[fb](w))};
+    g.pending = g.res.A === 'right' && g.res.B === 'right'; g.done = true; render(); return;
+  }
+  if (g.q.a == null || g.q.b == null) return;
+  const ra = FV[fa](g.q.A[g.q.a]) === FV[fa](w), rb = FV[fb](g.q.B[g.q.b]) === FV[fb](w);
+  g.res = {A: ra ? 'right' : 'wrong', B: rb ? 'right' : 'wrong'};
+  g.done = true; score(g, ra && rb); render();
+};
+KEY.double = e => {
+  const g = G.double; if (!g) return;
+  if (e.key === ' ' && g.q && g.q.pair[0] === 'S' && !e.target.closest('input')) { e.preventDefault(); speak(g.cur.w.tts, $('.spk.xl')); return; }
+  if (e.key === 'Escape' && e.target.closest('input')) { e.target.blur(); return; }
+  if (g.phase === 'q' && g.done && g.pending != null && /^[abAB]$/.test(e.key) && !e.target.closest('input')) { const x = e.key.toUpperCase(); if (g.res[x] !== 'right' && g.res[x] !== 'ok') ACT.ovr(x); return; }
+  if (engineKeys(g, e, ACT.dccheck)) return;
+  if (g.phase !== 'q' || g.done || P.typing) return;
+  const k = e.key.toLowerCase(), a = '1234'.indexOf(k), b = 'qwer'.indexOf(k);
+  if (a >= 0) ACT.dcpick('A|' + a); else if (b >= 0) ACT.dcpick('B|' + b);
+  else if (e.key === 'Enter' && !e.target.closest('button')) ACT.dccheck();
+};
+
+/* ---------- Quiz: generated vocab + parsing questions (public), plus the book's drills (private) ---------- */
+const QZ = {src: store.get('qsrc', 'drills'), sec: null, kind: store.get('qkind', 'vocab')};
+const PGN = {'1': '1st', '2': '2nd', '3': '3rd'}, GEN = {m: 'masculine', f: 'feminine', c: 'common'};
+function genQuestions() {
+  const out = [];
+  for (const w of words()) {
+    out.push({key: 'm|' + w.id, task: 'What does this word mean?', q: w.he, qHe: true, c: glossOf(w), w: distract(w, 'M', 'W').map(glossOf), a: esc(glossOf(w)) + ' ' + sayHtml(w.pr)});
+    out.push({key: 'w|' + w.id, task: 'Which Hebrew word is this?', q: glossOf(w), c: w.he, w: distract(w, 'W', 'M').map(x => x.he), a: heBlock(w.he) + ' ' + sayHtml(w.pr)});
+  }
+  if (QZ.kind !== 'forms') return shuffle(out);
+  return formQs();
+}
+function formQs() {
+  // parse questions, only where the key follows from the chart's own labels: a 'person' column with rows 3m..1c and
+  // 'singular'/'plural' columns. A 3m plural form is 3cp when the chart leaves the 3f plural cell without a form (the perfect).
+  const forms = [];
+  for (let ch = R[0]; ch <= R[1]; ch++) for (const t of D.tables[ch] || []) {
+    if (t.kind !== 'paradigm' || !/^person$/i.test(t.columns[0] || '')) continue;
+    const cells = [], f3 = t.rows.find(r => /^3 ?f$/.test(r[0]));
+    t.rows.forEach((r, i) => r.forEach((c, j) => {
+      const m = String(r[0]).match(/^([123]) ?([mfc])$/), num = /^singular$/i.test(t.columns[j] || '') ? 's' : /^plural$/i.test(t.columns[j] || '') ? 'p' : '';
+      if (!m || !num || !isHe(c) || /[\s/()]/.test(c.trim())) return;
+      let gen = m[2];
+      if (num === 'p' && m[1] === '3' && gen === 'm' && f3 && !isHe(f3[j] || '')) gen = 'c';
+      cells.push({c: c.trim(), code: m[1] + gen + num, i, j});
+    }));
+    const count = {}; cells.forEach(x => { count[x.c] = (count[x.c] || 0) + 1; });
+    const lab = x => `${PGN[x.code[0]]} person ${GEN[x.code[1]]} ${x.code[2] === 's' ? 'singular' : 'plural'} (${x.code})`;
+    const labs = [...new Set(cells.map(lab))];
+    for (const x of cells) {
+      if (count[x.c] > 1 || labs.length < 4) continue;
+      forms.push({key: 'p|' + t.id + '|' + x.i + '|' + x.j, task: 'Which person, gender and number is this form?', label: t.title, q: x.c, qHe: true, c: lab(x),
+        w: shuffle(labs.filter(l => l !== lab(x))).slice(0, 3), a: esc(lab(x)) + ' ' + sayHtml(t.say[x.i] && t.say[x.i][x.j])});
+    }
+  }
+  return shuffle(forms);
+}
+
+/* ---------- quick rules shown under ch. 5-6 exercise cards ---------- */
+const QR = {
+  5: {title: 'Ch 5: "weak" perfects. Same endings as קָטַל; only the problem letter changes.', rules: [
+    ['Memory hook', 'Gutturals Grumble, Alef Sleeps, Nun Hides, Hollow drops its Middle, Hē turns to Yod, Statives say E.'],
+    ['Gutturals: 1-2-3 → 2mp · 3fs/3cp · 2fs', 'A guttural cannot hold a vocal shewa, so it only changes where קָטַל has a shewa under that letter. I-gutt (עבד): 2mp/2fp עֲבַדְתֶּם. II-gutt (בחר): 3fs/3cp בָּֽחֲרָה, בָּֽחֲרוּ. III-gutt (שמע): only 2fs, extra pataḥ שָׁמַ֫עַתְּ. Everything else is regular.'],
+    ['III-Alef sleeps (קרא, מצא)', 'Where the alef would close a syllable it goes silent: qames before it, no dagesh in the ת: קָרָ֫אתָ, מָצָ֫אנוּ.'],
+    ['Nun hides (נתן)', 'A nun at the end of a syllable turns into a dagesh in the next letter: נָתַ֫תִּי I gave. נָתַ֫נּוּ (dagesh, pataḥ) = WE gave; נָֽתְנוּ (shewa) = THEY gave.'],
+    ['Hollow drops its middle (קוּם, שׁוּב, שִׂים, בּוֹא)', 'Only the two outer letters: קָם he arose, קָ֫מָה she, קַ֫מְתָּ you, קָ֫מוּ they. Two letters left after removing the ending = hollow; recall the ו/י from vocab. Shin (שׁוּב) vs sin (שִׂים).'],
+    ['Hē turns to Yod (בנה, עשה, ראה, היה)', '3ms ends in ָה = HE did (עָשָׂה), not she. Before a consonant ending ה → ִי: בָּנִ֫יתָ, עָשִׂ֫יתִי, רָאִ֫ינוּ. Before a vowel ending it drops: בָּנוּ, רָאוּ. She = ת + ָה: עָֽשְׂתָה.'],
+    ['Statives say E (כָּבֵד, מָלֵא)', '3ms has ṣere (rarely holem) in the 2nd syllable. Translate as a state: "is/was heavy, full". With endings they look regular: כָּֽבְדוּ.'],
+  ]},
+  6: {title: 'Ch 6: the imperfect = PREFIX (+ maybe an ending). Read the front first.', rules: [
+    ['Prefix letters: אֵיתָן (eitan)', 'א = I · נ = we · י = he / they(m) · ת = you (all), she, they(f).'],
+    ['Endings', 'none = singular · ִי = you (fs) · וּ = masc. plural (they / you) · נָה = fem. plural (they / you).'],
+    ['Two doubles', 'תִּקְטֹל = she OR you (ms). תִּקְטֹ֫לְנָה = they (f) OR you (fp). Give both unless the subject decides.'],
+    ['Basic pattern', 'יִקְטֹל: ִ under the prefix, holem in the 2nd syllable; 1cs אֶקְטֹל (alef takes segol). Before ִי / וּ the holem drops: יִקְטְלוּ.'],
+    ['Guttural / stative → pataḥ', 'II- or III-guttural and statives take pataḥ instead of holem: יִשְׁמַע, תִּבְחַר, אֶשְׁלַח.'],
+    ['I-guttural', 'Prefix gets pataḥ + ḥaṭep̄-pataḥ: יַעֲבֹד; with a vowel ending יַעַבְדוּ. With an a-vowel stem: נֶחֱזַק.'],
+    ['I-Alef (אמר, אכל)', 'Holem after the prefix, alef silent: יֹאמַר, תֹּאכַל. 1cs writes one alef: אֹמַר.'],
+    ['Traps', 'An ending with NO prefix = perfect (שָׁלַ֫חְתִּי, מָצָ֫אנוּ). A front י/נ/א can be a ROOT letter: יָֽצְאוּ (יצא), נָֽפְלָה (נפל), אָכַ֫לְתָּ (אכל) are perfects.'],
+  ]},
+};
+function qrules(ch) {
+  const q = QR[ch]; if (!q) return '';
+  return `<details class="why qr" ${QZ.qr ? 'open' : ''} ontoggle="QZ.qr=this.open"><summary><b>Quick rules · Ch ${ch}</b> <span class="small">(tap to open / close)</span></summary><p class="small">${heSpan(q.title)}</p><ul class="qrl">${q.rules.map(([h, t]) => `<li><b>${heSpan(h)}:</b> ${heSpan(t)}</li>`).join('')}</ul><p><a href="#learn-${ch}">Full chapter ${ch} lesson →</a></p></details>`;
+}
+function quizSess() {
+  const drills = PRIVATE && EXT.drills && QZ.src === 'drills';
+  return sess('quiz', [R, QZ.src, QZ.sec, QZ.kind].join('|'), () => ({pool: drills ? EXT.drills(QZ.sec) : genQuestions(), need: 1, size: 10}));
+}
+function viewQuiz(v) {
+  const g = quizSess(), drills = PRIVATE && EXT.drills && QZ.src === 'drills';
+  const ctl = `<div class="chips">${PRIVATE && EXT.drills ? chip('data-act="qsrc" data-arg="drills"', 'Book exercises', drills) : ''}${chip('data-act="qkind" data-arg="vocab"', 'Vocabulary only', !drills && QZ.kind !== 'forms')}${chip('data-act="qkind" data-arg="forms"', 'Forms (person, gender, number)', !drills && QZ.kind === 'forms')}</div>`
+    + (drills ? EXT.drillSecs(QZ.sec) : '');
+  MODE = {sum: drills ? 'Book exercises' : QZ.kind === 'forms' ? 'Forms' : 'Vocabulary', html: ctl};
+  if (drills && !g.pool.length) { v.innerHTML = empty('No book exercises in ' + rangeLabel() + '.', `<div class="row"><button type="button" class="btn" data-act="qsrc" data-arg="gen">Use generated questions</button></div>`); return; }
+  const head = engineFrame(g, v, ctl, p => `<div>${heSpan(p.q)} → ${p.a}</div>`);
+  if (head == null) return;
+  const p = cur(g);
+  if (p.self) { viewSelf(v, g, p, head); return; }
+  if (!g.q) { g.q = {opts: shuffle([p.c, ...(p.w || [])])}; g.picked = null; }
+  const heO = g.q.opts.every(isHe), ok = g.done && g.picked === p.c;
+  v.innerHTML = head + `<div class="card"><p class="meta">${heSpan(p.label || '')}${p.label ? ' · ' : ''}${g.queue.length} left in round</p><p class="meta">${heSpan(p.task)}</p>
+    <div class="${p.qHe || isHe(p.q) ? 'q he' : 'qen'}" ${p.qHe || isHe(p.q) ? 'lang="he" dir="rtl"' : ''}>${esc(p.q)}</div>
+    <div class="opts">${g.q.opts.map((o, k) => { let c = 'opt' + (heO ? ' he' : ''); if (g.done) { if (o === p.c) c += ' right'; else if (o === g.picked) c += ' wrong'; } return `<button type="button" class="${c}" data-act="qpick" data-arg="${k}" ${g.done ? 'disabled' : ''}>${heO ? heBlock(o) : heSpan(o)}</button>`; }).join('')}</div>
+    ${g.done ? `<div class="why ${ok ? 'good' : 'bad'}"><b>${ok ? '✓ Correct.' : g.picked == null ? 'Answer:' : '✗ Not quite.'}</b> ${p.a}${p.why ? `<div>${heSpan(p.why)}</div>` : ''}${ok ? '' : '<div class="small">This one will come back.</div>'}</div><div class="ask" id="ask-quiz"></div>` : ''}
+    <div class="row act">${g.done ? (EXT.askBtn ? EXT.askBtn(p) : '') + '<button type="button" class="btn" data-act="eng" data-arg="next">Next →</button>' : '<button type="button" class="linkbtn" data-act="qpick" data-arg="-1">I don\'t know</button>'}</div></div>` + qrules(p.ch) + keysLine(g.done ? `${K('Enter')} next` : `${K('1')}–${K('4')} choose · ${K('Esc')} I don't know`);
+}
+function viewSelf(v, g, p, head) {
+  if (!g.q) g.q = {self: 1, shown: false};
+  const he = isHe(p.q);
+  v.innerHTML = head + `<div class="card"><p class="meta">${heSpan(p.label || '')} · ${g.queue.length} left in round</p><p class="meta">${heSpan(p.task)}</p>
+    <div class="${he ? 'q he' : 'qen'}" ${he ? 'lang="he" dir="rtl"' : ''}>${he ? esc(p.q) : heSpan(p.q)}</div>
+    ${g.q.shown ? `<div class="why"><b>Answer:</b> ${p.a}${p.why ? `<div>${heSpan(p.why)}</div>` : ''}<div class="small">Mark yourself honestly: misses come back.</div></div><div class="ask" id="ask-quiz"></div>` : '<p class="meta">Work it out on paper or aloud, then check.</p>'}
+    <div class="row act">${g.q.shown ? (EXT.askBtn ? EXT.askBtn(p) : '') + '<button type="button" class="btn" data-act="qself" data-arg="got">I got it</button><button type="button" class="btn alt" data-act="qself" data-arg="miss">I missed it</button>' : '<button type="button" class="btn" data-act="qself" data-arg="show">Show answer</button>'}</div></div>`
+    + qrules(p.ch) + keysLine(g.q.shown ? `${K('1')} got it · ${K('2')} missed it` : `${K('Space')} show answer`);
+}
+ACT.qself = a => { const g = G.quiz; if (!g || !g.q) return; if (a === 'show') { g.q.shown = true; render(); } else if (g.q.shown) { score(g, a === 'got'); advance(g); } };
+ACT.qpick = k => { const g = G.quiz; if (g.done) return; const p = g.cur; g.picked = +k < 0 ? null : g.q.opts[+k]; g.done = true; score(g, g.picked === p.c); render(); };
+ACT.qsrc = s => { QZ.src = s; QZ.sec = null; store.set('qsrc', s); render(); };
+ACT.qkind = k => { QZ.kind = k; QZ.src = 'gen'; store.set('qkind', k); store.set('qsrc', 'gen'); render(); };
+ACT.qsec = s => { QZ.sec = s || null; render(); };
+KEY.quiz = e => {
+  const g = G.quiz; if (!g || e.target.closest('input')) return;
+  const sp = g.phase === 'q' && g.queue.length && cur(g);
+  if (sp && sp.self) {
+    if (engineKeys(g, e, () => {})) return;
+    if (!g.q || !g.q.shown) { if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest('button,a,summary')) { e.preventDefault(); ACT.qself('show'); } }
+    else if (e.key === '1') ACT.qself('got'); else if (e.key === '2') ACT.qself('miss');
+    return;
+  }
+  if (engineKeys(g, e, () => {}, () => ACT.qpick(-1))) return;
+  if (g.phase === 'q' && !g.done && /^[1-4]$/.test(e.key)) ACT.qpick(+e.key - 1);
+};
+
+/* ---------- self-test (run in the page: __selfTest()) ---------- */
+window.__selfTest = () => {
+  const bad = [], noTts = D.vocab.filter(w => !w.tts && w.pr !== '(root only)').map(w => w.id);
+  let n = 0;
+  for (const w of D.vocab.filter(x => x.tts)) for (const pair of PAIRS) for (let r = 0; r < 2; r++) {
+    const it = dcItem(w, pair); n++;
+    for (const [G_, f] of [['A', pair[1]], ['B', pair[2]]]) {
+      const vals = it[G_].map(FV[f]);
+      if (vals.filter(x => x === FV[f](w)).length !== 1) bad.push([w.id, pair, G_, 'answer count']);
+      if (new Set(vals).size !== vals.length) bad.push([w.id, pair, G_, 'duplicate option']);
+      if (vals.some(x => !x)) bad.push([w.id, pair, G_, 'empty option']);
+      if (f === 'W' && new Set(it[G_].map(x => /[\u05b0-\u05bc]/.test(x.he))).size > 1) bad.push([w.id, pair, G_, 'mixed pointing']);
+      if (it[G_].some(x => x !== w && FV[pair[0]](x) === FV[pair[0]](w))) bad.push([w.id, pair, G_, 'homograph of prompt']);
+    }
+  }
+  const M = [
+    [matchEng('to send', 'send, stretch out (hand)'), 'right'], [matchEng('stretch out', 'send, stretch out (hand)'), 'right'],
+    [matchEng('Stretch out hand!', 'send, stretch out (hand)'), 'right'], [matchEng('the earth', 'earth (f)'), 'right'],
+    [matchEng('covenant faithfulnes', 'love, covenant faithfulness, mercy'), 'close'], [matchEng('love mercy', 'love, covenant faithfulness, mercy'), 'wrong'],
+    [matchEng('recount', 'Qal: count, number; D: recount, relate'), 'right'], [matchEng('there is not', '"non-existence" = there is not'), 'right'],
+    [matchEng('marks definite direct object', '(marks definite direct object)'), 'right'], [matchEng('hos', 'horse (m)'), 'wrong'],
+    [matchSound('ahdahm', 'ah-DAHM'), 'right'], [matchSound('a-dam', 'ah-DAHM'), 'right'], [matchSound('MEH lech', 'MEH-lekh'), 'right'],
+    [matchSound('mo-shav', 'ah-DAHM'), 'wrong'], [matchSound('layv', 'lay-VAHV  layv'), 'right'], [matchSound('goh-ayl', 'goh-AYL (גֹּאֵל)'), 'right'],
+    [matchSound('toh-rak', 'toh-RAH'), 'close'],
+    [matchHe('מלך', 'מֶ֫לֶךְ', true), 'right'], [matchHe('מלכ', 'מֶ֫לֶךְ', true), 'right'], [matchHe('מלך', 'מֶ֫לֶךְ', false), 'wrong'],
+    [matchHe('מֶלֶךְ', 'מֶ֫לֶךְ', false), 'right'], [matchHe('שׁלום', 'שָׁלוֹם', true), 'right'], [matchHe('אל', 'אֶל־', true), 'right'],
+    [matchHe('לב', 'לֵבָב / לֵב', true), 'right'], [matchHe('דבר', 'מֶ֫לֶךְ', true), 'wrong'],
+    [matchHe('שָׁלוֹם', 'שָׁלוֹם', false), 'right']
+  ];
+  const mbad = M.map((x, i) => x[0] === x[1] ? null : [i, x[0], 'expected ' + x[1]]).filter(Boolean);
+  return {items: n, distractorProblems: bad.slice(0, 20), distractorProblemCount: bad.length, vocab: D.vocab.length,
+    withTts: D.vocab.filter(w => w.tts).length, missingTts: noTts, matcherTests: M.length, matcherFailures: mbad};
+};
+
+/* ---- views.js ---- */
+/* views.js: Learn (lessons), Charts, Vocab list, Settings. */
+const LSN = store.get('lessons', {});   // {ch: {done: 1, c: {"stepId|i": {p: pickedIndex} | {v: verdict, in: text}}}}
+const lessonOf = n => (D.lessons || []).find(l => l.ch === n);
+const lstate = n => LSN[n] || (LSN[n] = {done: 0, c: {}});
+const saveL = () => store.set('lessons', LSN);
+const chkOk = (q, r) => !!r && (r.p != null ? r.p === q.a : r.v === 'right' || r.v === 'ok');
+function lessonStats(l) {
+  const st = lstate(l.ch), all = l.steps.flatMap(s => s.check.map((q, i) => [q, st.c[s.id + '|' + i]]));
+  return {total: all.length, answered: all.filter(x => x[1]).length, right: all.filter(x => chkOk(x[0], x[1])).length};
+}
+
+/* ---------- Learn ---------- */
+function viewLearn(v) {
+  if (S.lesson) return viewLesson(v, S.lesson);
+  const known = store.get('known', {});
+  v.innerHTML = `<h2>Lessons</h2><p class="lead">One lesson per chapter: the idea, worked examples you can hear, traps, and quick checks.</p>
+  <ol class="lessons">${D.chapters.map(c => {
+    const l = lessonOf(c.n), ws = D.vocab.filter(w => w.ch === c.n), k = ws.filter(w => known[w.he]).length;
+    const s = l && lessonStats(l), done = l && lstate(c.n).done;
+    return `<li><button type="button" class="lrow ${l ? '' : 'soon'}" data-act="lesson" data-arg="${c.n}">
+      <span class="lnum">${c.n}</span><span class="lbody"><b>${esc(l ? l.title : c.title)}</b>
+      <span class="small">${l ? `${l.steps.length} steps${l.minutes ? ' · ' + l.minutes + ' min' : ''}${examName(l) ? ' · ' + examName(l) : ''} · ${s.right} of ${s.total} checks right` : 'Lesson coming'} · ${k} of ${ws.length} words known</span>
+      ${l ? `<span class="pbar thin"><i style="width:${s.total ? s.right / s.total * 100 : 0}%"></i></span>` : ''}</span>
+      <span class="lstat">${done ? '<span class="badge ok">Done</span>' : l ? '' : '<span class="badge">Soon</span>'}</span></button></li>`;
+  }).join('')}</ol>`;
+}
+// the lesson's own exam number when the schedule agrees, else the exam whose chapters include this one
+function examName(l) {
+  const has = e => l.ch >= e.from && l.ch <= e.to, x = D.exams.find(e => e.id === 'E' + l.exam && has(e)) || D.exams.find(has);
+  return x ? `${x.name} (chs ${x.from}-${x.to})` : '';
+}
+function blockHtml(b) {
+  if (b.t === 'rule') return `<p class="rule">${b.html}</p>`;
+  if (b.t === 'trap') return `<div class="trap"><b>Trap</b> ${b.html}</div>`;
+  if (b.t === 'note') return `<p class="lnote">${b.html}</p>`;
+  if (b.t === 'example') return `<ul class="examples">${b.items.map(it => `<li><span class="exhe">${it.he}</span><span class="exgl">${it.gloss}${it.note ? ` <span class="small">${it.note}</span>` : ''}${PRIVATE && it.unv ? ' <span class="badge warn">unverified</span>' : ''}</span></li>`).join('')}</ul>`;
+  if (b.t === 'table') {
+    const t = tableById(b.ref); if (!t) return '';
+    const rows = Array.isArray(b.rows) && b.rows.length ? b.rows.filter(i => t.rows[i]) : null;
+    const sub = rows ? Object.assign({}, t, {rows: rows.map(i => t.rows[i]), say: rows.map(i => t.say[i] || []), tts: rows.map(i => t.tts[i] || [])}) : t;
+    return `<figure class="ltable"><figcaption><b>${esc(t.title)}</b>${b.caption ? ' · ' + b.caption : ''}</figcaption>${chartTable(sub)}</figure>`;
+  }
+  return '';
+}
+const ORD = {};   // option order per check, shuffled once a session so the answer's place carries no hint
+const optOrder = (key, n) => ORD[key] || (ORD[key] = shuffle([...Array(n).keys()]));
+function checkHtml(l, s, q, i) {
+  const key = s.id + '|' + i, r = lstate(l.ch).c[key], id = 'c-' + s.id + '-' + i;
+  // an answered check keeps the form it was answered in
+  const typed = q.type === 'fill' && (r ? r.p == null : P.typing || !q.opts);
+  let body;
+  if (typed) {
+    const facet = q.answers.some(a => HE.test(a)) ? 'W' : 'M';
+    body = typeBox(id, facet, 'Your answer', !!r, r && r.in) + (r ? verdictLine(r.v, q.show || esc(q.answers[0]), key, 'lovr') + `<p class="lwhy">${q.why}</p>`
+      : `<div class="row"><button type="button" class="btn" data-act="lfill" data-arg="${key}">Check</button></div>`);
+  } else {
+    body = `<div class="opts">${optOrder(key, q.opts.length).map(k => [q.opts[k], k]).map(([o, k]) => { let c = 'opt'; if (r) { if (k === q.a) c += ' right'; else if (k === r.p) c += ' wrong'; } return `<button type="button" class="${c}" data-act="lchk" data-arg="${key}|${k}" ${r ? 'disabled' : ''}>${o}</button>`; }).join('')}</div>`
+      + (r ? `<p class="lwhy"><b>${r.p === q.a ? '✓ Correct.' : '✗ Not quite.'}</b> ${q.why}</p>` : '');
+  }
+  return `<div class="chk" id="${id}-box"><p class="chkq">${q.q}</p>${body}</div>`;
+}
+function viewLesson(v, n) {
+  const c = D.chapters.find(x => x.n === n), l = lessonOf(n);
+  const back = '<button type="button" class="linkbtn" data-act="lesson" data-arg="">← All lessons</button>';
+  const go = `<div class="row"><button type="button" class="btn" data-act="lgo" data-arg="${n}|rounds">Practice this chapter</button><button type="button" class="btn alt" data-act="lgo" data-arg="${n}|vocab">Vocab</button><button type="button" class="btn alt" data-act="lgo" data-arg="${n}|charts">Charts</button></div>`;
+  if (!c) { v.innerHTML = back + empty('There is no chapter ' + esc(n) + '.'); return; }
+  if (!l) {
+    v.innerHTML = `${back}<h2>Chapter ${n}: ${esc(c.title)}</h2>` + empty('Lesson coming', (c.summary.length ? `<ul class="minute">${c.summary.map(x => `<li>${heSpan(x)}</li>`).join('')}</ul>` : '') + go);
+    return;
+  }
+  const st = lstate(n), s = lessonStats(l), pages = (D.priv && D.priv.lessonPages) || {};
+  v.innerHTML = `${back}<div class="lesson">
+  <aside class="toc" aria-label="Steps"><p class="lab">Steps</p><ol>${l.steps.map(x => `<li><button type="button" class="linkbtn" data-act="lstep" data-arg="${x.id}">${x.title}</button></li>`).join('')}<li><button type="button" class="linkbtn" data-act="lstep" data-arg="wrap">Vocab and practice</button></li></ol>
+    <p class="small">${s.right} of ${s.total} checks right</p><span class="pbar thin"><i style="width:${s.total ? s.right / s.total * 100 : 0}%"></i></span></aside>
+  <article>
+    <h2>Chapter ${n}: ${esc(l.title)}</h2>
+    <p class="meta">${l.steps.length} steps${l.minutes ? ' · about ' + l.minutes + ' minutes' : ''}${examName(l) ? ' · ' + examName(l) : ''}${st.done ? ' · <span class="badge ok">Done</span>' : ''}</p>
+    <section class="minute"><h3>In one minute</h3><ul>${l.summary.map(x => `<li>${x}</li>`).join('')}</ul></section>
+    ${l.steps.map((x, k) => `<section class="step" id="st-${x.id}"><h3><span class="stepn">${k + 1}</span>${x.title}${PRIVATE && x.unv ? ' <span class="badge warn">unverified</span>' : ''}</h3>
+      ${PRIVATE && pages[x.id] ? `<p class="small bookp">Book pp. ${esc(pages[x.id])}</p>` : ''}
+      ${x.blocks.map(blockHtml).join('')}
+      ${x.check.length ? `<div class="checks"><p class="lab">Check yourself</p>${x.check.map((q, i) => checkHtml(l, x, q, i)).join('')}</div>` : ''}</section>`).join('')}
+    <section class="step" id="st-wrap"><h3>Vocab and practice</h3>${l.vocab_hint ? `<p class="rule">${l.vocab_hint}</p>` : ''}${go}
+      <div class="row"><button type="button" class="btn ${st.done ? 'alt' : 'ok'}" data-act="ldone" data-arg="${n}">${st.done ? 'Mark as not done' : 'Mark lesson complete'}</button></div></section>
+  </article></div>`;
+}
+ACT.lesson = n => { S.lesson = n ? +n : null; render(true); window.scrollTo({top: 0}); };
+ACT.lstep = id => { const el = document.getElementById('st-' + id); if (el) { el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); el.querySelector('h3').setAttribute('tabindex', '-1'); el.querySelector('h3').focus({preventScroll: true}); } };
+ACT.lgo = arg => { const [n, where] = arg.split('|'); setRange(+n, +n); if (where === 'rounds') { S.tab = 'practice'; S.sub = 'rounds'; } else S.tab = where; render(true); window.scrollTo({top: 0}); };
+ACT.ldone = n => { const st = lstate(+n); st.done = st.done ? 0 : 1; saveL(); render(); };
+function findCheck(key) { const l = lessonOf(S.lesson), [sid, i] = key.split('|'), s = l.steps.find(x => x.id === sid); return {l, s, q: s.check[+i]}; }
+function rerenderCheck(key) {
+  const {l, s} = findCheck(key), i = +key.split('|')[1], box = document.getElementById('c-' + s.id + '-' + i + '-box');
+  const had = box.contains(document.activeElement);
+  box.outerHTML = checkHtml(l, s, s.check[i], i);
+  const nb = document.getElementById(box.id), fb = nb.querySelector('.verdict, .lwhy');
+  if (fb) $('#live').textContent = fb.textContent.replace(/\s+/g, ' ').trim().slice(0, 300);
+  if (had) { nb.tabIndex = -1; nb.focus({preventScroll: true}); }
+  const t = document.querySelector('.toc'); if (t) { const st = lessonStats(l); t.querySelector('.small').textContent = `${st.right} of ${st.total} checks right`; t.querySelector('.pbar i').style.width = (st.total ? st.right / st.total * 100 : 0) + '%'; }
+}
+ACT.lchk = arg => { const [sid, i, k] = arg.split('|'), key = sid + '|' + i; lstate(S.lesson).c[key] = {p: +k}; saveL(); rerenderCheck(key); };
+ACT.lfill = key => {
+  const {q, s} = findCheck(key), inp = document.getElementById('c-' + s.id + '-' + key.split('|')[1]), val = inp ? inp.value : '';
+  lstate(S.lesson).c[key] = {v: judgeAny(val, q.answers), in: val}; saveL(); rerenderCheck(key);
+};
+ACT.lovr = key => { const r = lstate(S.lesson).c[key]; if (r) { r.v = 'ok'; saveL(); rerenderCheck(key); } };
+KEY.learn = e => {
+  const inp = e.target.closest('input.tin');
+  if (inp && e.key === 'Enter') { e.preventDefault(); const b = inp.closest('.chk').querySelector('[data-act="lfill"]'); if (b) ACT.lfill(b.dataset.arg); }
+};
+
+/* ---------- Charts ---------- */
+function viewCharts(v) {
+  if (S.apx && EXT.appendix) { v.innerHTML = EXT.appendixChip() + EXT.appendix(); return; }
+  let html = '';
+  for (let ch = R[0]; ch <= R[1]; ch++) {
+    const ts = D.tables[ch] || [], c = D.chapters.find(x => x.n === ch);
+    if (!ts.length) continue;
+    html += `<section class="chsec"><h2>Chapter ${ch}: ${esc(c ? c.title : '')}</h2>${ts.map(t => `<h3>${esc(t.title)}${t.page ? ` <span class="small">· p. ${esc(t.page)}</span>` : ''}</h3>${chartTable(t)}${t.notes ? `<p class="small">${heSpan(t.notes)}</p>` : ''}`).join('')}</section>`;
+  }
+  v.innerHTML = (EXT.appendixChip ? EXT.appendixChip() : '') + (html || empty('No charts in ' + rangeLabel() + '.', '<p class="meta">Charts start with chapter 4 (the verb).</p>'));
+}
+
+/* ---------- Vocab list ---------- */
+const forms = w => [['pl.', w.plural], ['dual', w.dual], ['with article', w.with_article]].filter(([, f]) => f && !(w.note || '').includes(f))
+  .map(([l, f]) => l + ' ' + f).concat(w.note ? [w.note] : []).join('; ');
+function viewVocab(v) {
+  const chs = D.chapters.filter(c => inR(c.n) && D.vocab.some(w => w.ch === c.n));
+  let html = `<div class="vtools"><label>Find <input type="search" id="vfilter" placeholder="English, Hebrew or sound" autocomplete="off"></label>
+    ${chs.length > 1 ? `<label>Jump to <select id="vjump">${chs.map(c => `<option value="${c.n}">Chapter ${c.n}</option>`).join('')}</select></label>` : ''}<span class="small" id="vcount" role="status"></span></div>`;
+  for (let ch = R[0]; ch <= R[1]; ch++) {
+    const ws = D.vocab.filter(w => w.ch === ch), c = D.chapters.find(x => x.n === ch);
+    if (!ws.length) continue;
+    html += `<section class="chsec" id="vch-${ch}"><h2>Chapter ${ch}: ${esc(c ? c.title : '')} <span class="small">(${ws.length})</span></h2>
+    <table class="stack vocab"><thead><tr><th scope="col">Hebrew</th><th scope="col">Say</th><th scope="col">Meaning</th><th scope="col">Kind</th><th scope="col">Forms and notes</th></tr></thead><tbody>
+    ${ws.map(w => `<tr data-f="${esc([w.he.normalize('NFD').replace(/[\u0591-\u05c7]/g, ''), w.gloss, w.pr, w.tr].join(' ').toLowerCase())}"><td><span class="cellhe">${heBlock(w.he, 'big2')}${spk(w.tts, w.he)}</span></td><td>${sayHtml(w.pr)}<div class="small"><i>${esc(w.tr)}</i></div></td><td>${esc(w.gloss)}${w.chk ? ' <span class="badge warn" title="Reading not yet checked against the print copy">check</span>' : ''}</td><td>${esc(w.pos)}${w.gender ? ', ' + esc(w.gender) : ''}</td><td>${heSpan(forms(w))}</td></tr>`).join('')}
+    </tbody></table></section>`;
+  }
+  v.innerHTML = chs.length ? html + '<p class="small">Say: the stressed syllable is in capitals; kh as in Bach; א and ע are silent.</p>' : empty('No words in ' + rangeLabel() + '.');
+}
+
+/* ---------- Settings and progress ---------- */
+const RESET = {known: 'flashcard "known" marks', lvl: 'Rounds progress', dclvl: 'Double choice progress', lessons: 'lesson checks and completion'};
+let resetArm = null;
+function viewPrefs(v) {
+  const tog = (k, label, hint) => `<label class="tog"><input type="checkbox" data-pref="${k}" ${P[k] ? 'checked' : ''}><span><b>${label}</b>${hint ? `<span class="small">${hint}</span>` : ''}</span></label>`;
+  const known = store.get('known', {}), lvl = store.get('lvl', {}), dl = store.get('dclvl', {});
+  const nL = (D.lessons || []).length, done = (D.lessons || []).filter(l => lstate(l.ch).done).length;
+  const voice = pickVoice();
+  v.innerHTML = `<h2>Settings</h2>
+  <section class="prefs"><h3>Display</h3>
+    <div class="chips" role="group" aria-label="Theme">${['auto', 'light', 'dark'].map(t => chip(`data-act="theme" data-arg="${t}"`, {auto: 'Match the system', light: 'Light', dark: 'Dark'}[t], P.theme === t)).join('')}</div>
+    ${tog('showPr', 'Show the respelling', 'e.g. ah-DAHM under each word; turn off to practise by ear')}</section>
+  <section class="prefs"><h3>Sound</h3>
+    <p class="meta">${SP.ok ? `Words are read from their English respelling by your browser's English voice (${SP.voices.length} English voices found${voice ? '; using ' + esc(voice.name) : ''}). It is an approximation, not a native Hebrew speaker.` : 'Speech is not available in this browser, so the speaker buttons stay silent.'}</p>
+    ${SP.ok ? `<label class="field" for="voicesel">Voice</label><select id="voicesel"><option value="">Automatic (US English)</option>${SP.voices.map(x => `<option value="${esc(x.voiceURI)}" ${x.voiceURI === P.voice ? 'selected' : ''}>${esc(x.name)} (${esc(x.lang)})</option>`).join('')}</select>` : ''}
+    ${tog('slow', 'Slow speech', 'reads each syllable more slowly')}
+    ${SP.ok ? `<div class="row left"><button type="button" class="btn alt" data-act="testvoice">Play a sample: ${heBlock('שָׁלוֹם')}</button></div>` : ''}</section>
+  <section class="prefs"><h3>Answers</h3>
+    ${tog('typing', 'Typing mode', 'type answers instead of choosing them (Flashcards, Rounds, Double choice, lesson fill-ins)')}
+    ${tog('cons', 'Consonants only for Hebrew', 'typed Hebrew is checked on its letters; turn off to check the vowel points too')}
+    <label class="field" for="kblsel">Your keyboard in Hebrew answer boxes</label>
+    <select id="kblsel">${[['phon', 'Phonetic (a = א, b = ב, g = ג, d = ד ...)'], ['il', 'Israeli standard layout'], ['off', 'Off: my computer already types Hebrew']].map(([k, t]) => `<option value="${k}" ${P.kbl === k ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+    <p class="small">Keys you press become Hebrew letters; each on-screen key shows the key that types it. Vowel points are on the number row in both layouts: 1 shewa, 2 hatef patah, 3 hatef segol, 4 hatef qamets, 5 hireq, 6 tsere, 7 segol, 8 patah, 9 qamets, 0 holem, - qibbuts, = dagesh, ] shin dot, [ sin dot; Shift+- types a maqqef.</p></section>
+  <section class="prefs"><h3>Progress</h3>
+    <ul class="stats"><li><b>${D.vocab.filter(w => known[w.he]).length}</b> of ${D.vocab.length} words marked known in Flashcards</li>
+    <li><b>${D.vocab.filter(w => (lvl[vk(w)] || 0) >= 2).length}</b> words mastered in Rounds</li>
+    <li><b>${D.vocab.filter(w => (dl[w.id] || 0) >= 2).length}</b> words mastered in Double choice</li>
+    <li><b>${done}</b> of ${nL} available lessons complete</li></ul>
+    <p class="small">Progress is kept in this browser only.</p>
+    <div class="row left">${Object.entries(RESET).map(([k, t]) => `<button type="button" class="btn alt small" data-act="reset" data-arg="${k}">${resetArm === k ? 'Tap again to clear ' + t : 'Clear ' + t}</button>`).join('')}</div></section>
+  <section class="prefs"><h3>How to read the respelling</h3>
+    <table class="stack keyt"><thead><tr><th scope="col">Symbol</th><th scope="col">Sounds like</th></tr></thead><tbody>${(D.key || []).map(k => `<tr><td><b>${esc(k.symbol)}</b></td><td>${esc(k.sounds_like)}</td></tr>`).join('')}</tbody></table>
+    <p class="small">Capitals mark the stressed syllable.</p></section>`;
+}
+ACT.theme = t => { setPref('theme', t); render(); };
+ACT.testvoice = (a, el) => speak('shah lohm', el);
+ACT.reset = k => {
+  if (resetArm !== k) { resetArm = k; render(); return; }
+  resetArm = null;
+  try { localStorage.removeItem('heb13-' + k); } catch (e) { }
+  if (k === 'known') V.known = {}; if (k === 'lvl') { LS.lvl = {}; LS.miss = {}; store.set('miss', {}); } if (k === 'dclvl') DC.lvl = {};
+  if (k === 'lessons') Object.keys(LSN).forEach(x => delete LSN[x]);
+  for (const g in G) delete G[g];
+  note('Cleared ' + RESET[k] + '.'); render();
+};
+
+/* ---- main.js ---- */
+/* main.js: routing (#practice-flash, #learn-4, #charts ...), rendering, events, data loading. */
+const S = {tab: 'practice', sub: store.get('sub', 'rounds'), lesson: null, apx: false};
+const TABS = {practice: 'Practice', learn: 'Learn', charts: 'Charts', vocab: 'Vocab list', key: 'Answer key', prefs: 'Settings'};
+const RANGED = {practice: 1, charts: 1, vocab: 1, key: 1};
+function fromHash() {
+  const h = location.hash.slice(1); let m;
+  if ((m = h.match(/^practice-(flash|rounds|double|quiz)$/))) { S.tab = 'practice'; S.sub = m[1]; }
+  else if ((m = h.match(/^learn(?:-(\d+))?$/))) { S.tab = 'learn'; S.lesson = m[1] ? +m[1] : null; }
+  else if ((m = h.match(/^(vocab|learn|tables|key|quiz)-(\d+)/))) {      // v1 links: mode-chapter
+    const n = +m[2]; if (n >= 1 && n <= 18) setRange(n, n); else if (n === 0) setRange(1, 18);
+    Object.assign(S, {vocab: {tab: 'practice', sub: 'flash'}, learn: {tab: 'practice', sub: 'rounds'}, tables: {tab: 'charts', apx: n === 99}, key: {tab: 'key'}, quiz: {tab: 'practice', sub: 'quiz'}}[m[1]]);
+  }
+  else if (TABS[h]) S.tab = h;
+  if (S.tab === 'key' && !PRIVATE) S.tab = 'practice';
+}
+const toHash = () => S.tab === 'practice' ? 'practice-' + S.sub : S.tab === 'learn' && S.lesson ? 'learn-' + S.lesson : S.tab;
+/* push = a navigation the Back button should undo (tab, practice mode, lesson); range and answer changes replace */
+function render(push) {
+  if (!D) return;
+  const hadFocus = document.activeElement && document.activeElement.closest('main');
+  document.querySelectorAll('.tabs [role=tab]').forEach(b => { const on = b.dataset.tab === S.tab; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+  $('#view').setAttribute('aria-labelledby', 'tab-' + S.tab);
+  const sub = S.tab === 'practice' ? SUBS.find(x => x[0] === S.sub)[1] : S.tab === 'learn' && S.lesson ? 'Chapter ' + S.lesson : '';
+  $('#crumb').textContent = [TABS[S.tab], sub, RANGED[S.tab] ? rangeLabel() : ''].filter(Boolean).join(' · ');
+  $('#sub').innerHTML = S.tab === 'practice' ? practiceSub() : '';
+  if (location.hash !== '#' + toHash()) history[push ? 'pushState' : 'replaceState'](null, '', '#' + toHash());
+  const v = $('#view'); MODE = {};
+  if (S.tab === 'practice') ({flash: viewFlash, rounds: viewRounds, double: viewDouble, quiz: viewQuiz})[S.sub](v);
+  else if (S.tab === 'learn') viewLearn(v);
+  else if (S.tab === 'charts') viewCharts(v);
+  else if (S.tab === 'vocab') viewVocab(v);
+  else if (S.tab === 'key' && EXT.key) EXT.key(v);
+  else viewPrefs(v);
+  $('#range').innerHTML = RANGED[S.tab] && !(S.tab === 'charts' && S.apx) ? controlBar() : '';
+  announce();
+  // the clicked control was replaced: put focus back on the work (typing box, card's main button, or the card)
+  if (hadFocus && !document.activeElement.closest('main')) {
+    const f = ['input.tin:not([disabled])', '[data-act=eng][data-arg=next]', '[data-act=eng][data-arg=cont]', '[data-act=fc][data-arg=got]', '.card'].map(q => v.querySelector(q)).find(Boolean);
+    if (f) { if (!f.matches('input,button')) f.tabIndex = -1; f.focus({preventScroll: true}); }
+  }
+  // typing practice on a computer: the answer box is ready for keys straight away
+  if (S.tab === 'practice' && P.typing && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const a = document.activeElement;
+    if (!a || a === document.body || (v.contains(a) && !a.matches('input'))) { const inp = v.querySelector('input.tin:not([disabled])'); if (inp) inp.focus({preventScroll: true}); }
+  }
+}
+/* feedback and score lines go to the polite live region; the rest of the view is not announced */
+let said = '';
+function announce() {
+  const f = ['.verdict', '.why', '.score'].map(q => $('#view').querySelector(q)).find(Boolean);
+  const t = f ? f.textContent.replace(/\s+/g, ' ').trim().slice(0, 300) : '';
+  if (t && t !== said) $('#live').textContent = t;
+  said = t;
+}
+function go(tab) { S.tab = tab; if (tab === 'learn') S.lesson = null; render(true); window.scrollTo({top: 0}); }
+ACT.sub = k => { S.sub = k; store.set('sub', k); render(true); };
+
+document.addEventListener('click', e => {
+  const sp = e.target.closest('.spk');
+  if (sp) { e.stopPropagation(); speak(sp.dataset.tts, sp); return; }
+  const tab = e.target.closest('[data-tab]');
+  if (tab) { go(tab.dataset.tab); return; }
+  const r = e.target.closest('[data-range]');
+  if (r) { const [a, b] = r.dataset.range.split('-').map(Number); setRange(a, b); render(); return; }
+  const t = e.target.closest('[data-act]');
+  if (t && ACT[t.dataset.act] && !t.disabled && t.getAttribute('aria-disabled') !== 'true') ACT[t.dataset.act](t.dataset.arg ?? '', t);
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  // the end the user did not touch gives way
+  if (t.id === 'rfrom') { const a = +t.value; setRange(a, Math.max(a, R[1])); render(); $('#rfrom').focus(); }
+  else if (t.id === 'rto') { const b = +t.value; setRange(Math.min(R[0], b), b); render(); $('#rto').focus(); }
+  else if (t.id === 'vjump') { const s = document.getElementById('vch-' + t.value); if (s) s.scrollIntoView(); }
+  else if (t.id === 'kblsel') { setPref('kbl', t.value); render(); }
+  else if (t.id === 'voicesel') { setPref('voice', t.value); render(); speak('shah lohm'); }
+  else if (t.dataset.pref) { setPref(t.dataset.pref, t.checked); render(); }
+});
+/* Vocab list filter: hides rows in place (no re-render, so typing keeps focus) */
+document.addEventListener('input', e => {
+  if (e.target.id !== 'vfilter') return;
+  const q = e.target.value.trim().toLowerCase().normalize('NFD').replace(/[\u0591-\u05c7]/g, '');
+  let n = 0;
+  document.querySelectorAll('#view .chsec').forEach(sec => {
+    let k = 0; sec.querySelectorAll('tr[data-f]').forEach(tr => { const on = !q || tr.dataset.f.includes(q); tr.hidden = !on; k += on; });
+    sec.hidden = !k; n += k;
+  });
+  $('#vcount').textContent = q ? n + (n === 1 ? ' word' : ' words') : '';
+});
+/* Tab keys move along the tab bars (roving focus) */
+document.addEventListener('keydown', e => {
+  const tab = e.target.closest('[role=tab]');
+  if (tab && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+    const list = [...tab.parentElement.querySelectorAll('[role=tab]')], i = list.indexOf(tab);
+    const n = list[(i + (e.key === 'ArrowRight' ? 1 : -1) + list.length) % list.length]; n.focus(); n.click(); e.preventDefault(); return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('select,textarea,.ask,summary')) return;
+  // P plays the word on the practice card (only speakers already showing, so it never gives the answer away)
+  if (S.tab === 'practice' && /^[pP]$/.test(e.key) && !e.target.closest('input')) { const b = $('#view .card .spk'); if (b) { e.preventDefault(); speak(b.dataset.tts, b); } return; }
+  // Space and Enter on a focused button or tab press that control, never a card shortcut
+  if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('button,[role=tab]')) return;
+  const h = S.tab === 'practice' ? KEY[S.sub] : KEY[S.tab];
+  if (h) h(e);
+});
+new MutationObserver(applyPrefs).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyPrefs);
+$('#themebtn').addEventListener('click', () => {
+  setPref('theme', isDark() ? 'light' : 'dark'); if (S.tab === 'prefs') render();
+});
+addEventListener('hashchange', () => { fromHash(); render(); });
+
+async function boot() {
+  applyPrefs();
+  const v = $('#view');
+  v.innerHTML = '<p class="state">Loading the word lists and charts...</p>';
+  try {
+    const get = async n => { const r = await fetch(n, {cache: 'no-cache'}); if (!r.ok) throw new Error(n + ': HTTP ' + r.status); return r.json(); };
+    const [data, les, priv] = await Promise.all([get('data.json'), get('lessons.json'), PRIVATE ? get('private.json') : null]);
+    D = data; D.lessons = les.lessons;
+    if (priv && EXT.merge) EXT.merge(priv);
+  } catch (err) {
+    v.innerHTML = `<div class="card empty"><p class="qen">Could not load the study data.</p><p class="meta">${esc(err.message || err)}</p><div class="row"><button type="button" class="btn" id="retry">Try again</button></div></div>`;
+    $('#retry').onclick = boot; return;
+  }
+  const n = D.chapters.map(c => c.n);
+  R = [Math.max(n[0], Math.min(R[0], n[n.length - 1])), Math.max(n[0], Math.min(R[1], n[n.length - 1]))];
+  loadVoices(); if (SP.ok) speechSynthesis.addEventListener('voiceschanged', () => { loadVoices(); if (S.tab === 'prefs') render(); });
+  fromHash(); render();
+}
+boot();
+
+}
+</script>
+</body>
+</html>
